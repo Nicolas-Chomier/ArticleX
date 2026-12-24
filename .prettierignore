@@ -1,0 +1,4 @@
+.vite/
+out/
+package-lock.json
+.vscode/

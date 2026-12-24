@@ -1,0 +1,57 @@
+/*
+ * La fenêtre native est transparente : ce bloc dessine la "vraie" fenêtre.
+ * La marge laisse la place à l'ombre (pas d'ombre native sur une fenêtre transparente).
+ */
+.shell {
+  position: absolute;
+  inset: var(--window-margin);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-window);
+  box-shadow: var(--shadow);
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: var(--sidebar-width);
+  padding: 12px 10px;
+  border-right: 1px solid var(--border);
+}
+
+.link {
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  transition:
+    background 120ms,
+    color 120ms;
+}
+
+.link:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+/* Page courante : attribut posé par NavLink. */
+.link[aria-current='page'] {
+  background: var(--bg-hover);
+  color: var(--text);
+  font-weight: 500;
+}
+
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 28px 32px;
+}

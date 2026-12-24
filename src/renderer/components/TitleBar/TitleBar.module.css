@@ -1,0 +1,61 @@
+.title-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--titlebar-height);
+  padding-left: 16px;
+  border-bottom: 1px solid var(--border);
+  -webkit-app-region: drag; /* déplace la fenêtre */
+}
+
+.title {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+}
+
+.controls {
+  display: flex;
+  height: 100%;
+  -webkit-app-region: no-drag; /* les boutons doivent rester cliquables */
+}
+
+.minimize,
+.maximize,
+.close {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition:
+    background 120ms,
+    color 120ms;
+}
+
+.controls svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+
+.minimize:hover {
+  background: var(--warning);
+  color: #1c1c22;
+}
+
+.maximize:hover {
+  background: var(--success);
+  color: #1c1c22;
+}
+
+.close:hover {
+  background: var(--danger);
+  color: #fff;
+}
