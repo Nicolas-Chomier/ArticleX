@@ -1,6 +1,25 @@
-# Boilerplate Electron
+# ArticleX
 
 Electron + React + TypeScript, avec SQLite.
+
+## Installer l'app (Windows)
+
+1. Installe [Git](https://git-scm.com/downloads) et [Node.js](https://nodejs.org) (version 24 ou plus).
+2. Ouvre PowerShell et lance ces commandes une par une :
+
+   ```powershell
+   git clone https://github.com/Nicolas-Chomier/ArticleX.git
+   cd ArticleX
+   npm.cmd install
+   npm.cmd run make
+   explorer out\make\squirrel.windows\x64
+   ```
+
+3. Dans le dossier qui s'ouvre, double-clique sur `ArticleX-1.0.0 Setup.exe`.
+
+L'app s'installe et son raccourci « ArticleX » apparaît sur le bureau.
+
+Si Windows affiche un avertissement : **Informations complémentaires** → **Exécuter quand même**.
 
 ## Commandes
 

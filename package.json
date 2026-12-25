@@ -1,9 +1,9 @@
 {
-  "name": "boilerplate-electron",
-  "productName": "Boilerplate Electron",
+  "name": "articlex",
+  "productName": "ArticleX",
   "version": "1.0.0",
   "private": true,
-  "description": "Boilerplate Electron moderne : React, TypeScript, Vite, TanStack Query, React Router, better-sqlite3",
+  "description": "Articles arXiv récents, favoris et traduction par IA",
   "license": "MIT",
   "author": "NCH",
   "main": ".vite/build/main.cjs",
