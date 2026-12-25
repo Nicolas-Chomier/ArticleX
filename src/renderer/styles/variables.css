@@ -19,8 +19,8 @@
   --border-island: rgb(255 255 255 / 0.04); /* contour des îlots, à peine visible */
   --text: #ededee;
   --text-muted: #a0a0a5;
-  --accent: #ededee;
-  --accent-hover: #ffffff;
+  --accent: #ff9f1c; /* jaune orangé « feu » */
+  --accent-hover: #ffb547;
   --accent-text: #1a1a1c;
   --danger: #ff5f57;
   --warning: #febc2e;
@@ -42,9 +42,9 @@
   --border-island: rgb(0 0 0 / 0.04);
   --text: #1c1c1f;
   --text-muted: #64646b;
-  --accent: #1c1c1f;
-  --accent-hover: #38383d;
-  --accent-text: #ffffff;
+  --accent: #e07000; /* plus foncé : reste visible sur fond blanc */
+  --accent-hover: #f08314;
+  --accent-text: #1a1a1c;
   --warning: #e0a000; /* plus foncé : l'étoile reste visible sur fond blanc */
   --shadow: 0 2px 8px rgb(0 0 0 / 0.1);
 

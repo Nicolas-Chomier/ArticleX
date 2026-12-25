@@ -36,18 +36,18 @@ npm run make        # créer l'installeur (out/make/)
 
 ### Racine
 
-| Fichier                    | Rôle                                                  |
-| -------------------------- | ----------------------------------------------------- |
-| `package.json`             | Dépendances et scripts                                |
-| `forge.config.mts`         | Packaging (installeur, sécurité, modules natifs)      |
-| `vite.main.config.mts`     | Build du process principal                            |
-| `vite.preload.config.mts`  | Build du preload                                      |
-| `vite.renderer.config.mts` | Build de l'interface React + règles de sécurité (CSP) |
-| `tsconfig.json`            | Configuration TypeScript                              |
-| `index.html`               | Page HTML qui charge l'interface                      |
-| `eslint.config.mjs`        | Règles ESLint                                         |
-| `.prettierrc.json`         | Règles de formatage Prettier                          |
-| `assets/`                  | Icône de l'app (`icon.svg` = source, `icon.ico`)      |
+| Fichier                    | Rôle                                                         |
+| -------------------------- | ------------------------------------------------------------ |
+| `package.json`             | Dépendances et scripts                                       |
+| `forge.config.mts`         | Packaging (installeur, sécurité, modules natifs)             |
+| `vite.main.config.mts`     | Build du process principal                                   |
+| `vite.preload.config.mts`  | Build du preload                                             |
+| `vite.renderer.config.mts` | Build de l'interface React + règles de sécurité (CSP)        |
+| `tsconfig.json`            | Configuration TypeScript                                     |
+| `index.html`               | Page HTML qui charge l'interface                             |
+| `eslint.config.mjs`        | Règles ESLint                                                |
+| `.prettierrc.json`         | Règles de formatage Prettier                                 |
+| `assets/`                  | Icône : `icon.svg`, `icon-small.svg` (≤ 48 px) et `icon.ico` |
 
 macOS demande en plus un fichier `assets/icon.icns`.
 
