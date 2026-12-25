@@ -1,4 +1,5 @@
 import { isRouteErrorResponse, useRouteError } from 'react-router';
+import { Button } from '../../components/Button/Button';
 import styles from './ErrorPage.module.css';
 
 /** ErrorBoundary du router : remplace toute l'UI si une page plante au rendu. */
@@ -17,12 +18,12 @@ export function ErrorPage() {
         {message}
       </pre>
       <div className={styles.actions}>
-        <button className={styles.action} onClick={() => window.location.reload()}>
+        <Button variant="ghost" onClick={() => window.location.reload()}>
           Recharger
-        </button>
-        <button className={styles.action} onClick={() => window.api.window.close()}>
+        </Button>
+        <Button variant="ghost" onClick={() => window.api.window.close()}>
           Fermer
-        </button>
+        </Button>
       </div>
     </div>
   );

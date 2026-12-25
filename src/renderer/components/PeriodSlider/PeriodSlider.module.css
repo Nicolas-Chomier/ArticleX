@@ -1,0 +1,45 @@
+.slider {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Plus haut que la barre, pour être facile à attraper. */
+.control {
+  display: flex;
+  align-items: center;
+  width: 320px;
+  height: 28px;
+  padding: 0 9px;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.track {
+  width: 100%;
+  height: 4px;
+  border-radius: 99px;
+  background: var(--border);
+}
+
+.indicator {
+  border-radius: 99px;
+  background: var(--accent);
+}
+
+.thumb {
+  width: 18px;
+  height: 18px;
+  box-shadow: inset 0 0 0 3px var(--accent);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.thumb:has(:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.value {
+  font-weight: 500;
+}

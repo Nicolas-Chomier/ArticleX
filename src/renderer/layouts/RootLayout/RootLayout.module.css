@@ -1,5 +1,6 @@
 /*
- * La fenêtre native est transparente : ce bloc dessine la "vraie" fenêtre.
+ * La fenêtre native est transparente : ce bloc dessine un cadre translucide, sur lequel sont posés
+ * les trois îlots (titre, menu, page).
  * La marge laisse la place à l'ombre (pas d'ombre native sur une fenêtre transparente).
  */
 .shell {
@@ -7,39 +8,52 @@
   inset: var(--window-margin);
   display: flex;
   flex-direction: column;
-  overflow: hidden;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-window);
-  box-shadow: var(--shadow);
+  gap: var(--island-gap);
+  padding: var(--island-gap);
+  background: var(--bg-frame);
+  border-radius: var(--radius-frame);
+  box-shadow: var(--shadow), var(--outline);
 }
 
 .body {
   display: flex;
   flex: 1;
+  gap: var(--island-gap);
   min-height: 0;
+}
+
+/* Aspect commun des îlots (celui du titre est dans TitleBar). */
+.sidebar,
+.content {
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1px var(--border-island);
+  border-radius: var(--radius-window);
 }
 
 .sidebar {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 10px;
   width: var(--sidebar-width);
-  padding: 12px 10px;
-  border-right: 1px solid var(--border);
+  padding: 8px;
 }
 
 .link {
-  padding: 7px 12px;
-  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  padding: 10px 14px;
+  border-radius: var(--radius-card);
   color: var(--text-muted);
+  font-weight: 500;
   transition:
     background 120ms,
     color 120ms;
 }
 
 .link:hover {
-  background: var(--bg-hover);
+  background: var(--bg-elevated);
   color: var(--text);
 }
 
@@ -47,11 +61,38 @@
 .link[aria-current='page'] {
   background: var(--bg-hover);
   color: var(--text);
-  font-weight: 500;
+}
+
+/* Repère de la page courante. */
+.link[aria-current='page']::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 3px;
+  height: 16px;
+  border-radius: 0 3px 3px 0;
+  background: var(--accent);
+}
+
+.link:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.75;
 }
 
 .content {
   flex: 1;
   overflow-y: auto;
+  scrollbar-width: none; /* barre masquée, le défilement reste actif */
   padding: 28px 32px;
 }

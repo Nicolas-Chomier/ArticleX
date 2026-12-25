@@ -1,0 +1,110 @@
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  height: 34px;
+  padding: 0 12px;
+  border: 0;
+  box-shadow: var(--outline);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  cursor: pointer;
+  transition: background 120ms;
+}
+
+.trigger:hover,
+.trigger[data-popup-open] {
+  background: var(--bg-hover);
+}
+
+.trigger[data-disabled] {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.trigger:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+/* Un nom trop long est coupé au lieu d'élargir le champ. */
+.value,
+.text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.value[data-placeholder] {
+  color: var(--text-muted);
+}
+
+.chevron,
+.check {
+  display: grid;
+  flex-shrink: 0;
+}
+
+.chevron {
+  color: var(--text-muted);
+  transition: transform 120ms;
+}
+
+.chevron[data-popup-open] {
+  transform: rotate(180deg);
+}
+
+.icon {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.positioner {
+  z-index: 1;
+  outline: none;
+}
+
+/* Même largeur que le champ. */
+.popup {
+  width: var(--anchor-width);
+  box-shadow: var(--shadow), var(--outline);
+  border-radius: var(--radius-card);
+  background: var(--bg-elevated);
+  outline: none;
+}
+
+.list {
+  max-height: min(260px, var(--available-height));
+  padding: 6px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  outline: none;
+  cursor: pointer;
+}
+
+.item[data-highlighted] {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.item[data-selected] {
+  color: var(--text);
+  font-weight: 500;
+}

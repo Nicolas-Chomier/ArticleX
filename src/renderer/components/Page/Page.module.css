@@ -1,0 +1,30 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  isolation: isolate; /* le z-index de l'en-tête reste interne à la page */
+}
+
+/*
+ * Reste en haut pendant que le contenu défile dessous.
+ * Déborde sur le padding de .content (28px 32px, cf. RootLayout), moins 1px pour laisser voir son contour.
+ */
+.page > header {
+  position: sticky;
+  top: -27px;
+  z-index: 1;
+  margin: -27px -31px -16px;
+  padding: 27px 31px 16px;
+  background: var(--bg);
+  border-radius: 9px 9px 0 0;
+}
+
+.title {
+  font-size: 26px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  color: var(--text-muted);
+}

@@ -1,0 +1,86 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  box-shadow: var(--outline);
+  border-radius: var(--radius-card);
+  background: var(--bg-elevated);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.logo {
+  width: 22px;
+  height: 22px;
+  fill: currentcolor;
+}
+
+.description {
+  color: var(--text-muted);
+}
+
+.error {
+  color: var(--danger);
+}
+
+.connection {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 14px;
+}
+
+.status {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* Pastille d'état. */
+.status::before {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  content: '';
+}
+
+.status[data-connected]::before {
+  background: var(--success);
+}
+
+/* Texte à gauche, champ à droite, aligné sur le bouton de l'en-tête. */
+.model {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 14px;
+  box-shadow: inset 0 1px 0 var(--border);
+}
+
+.label {
+  font-weight: 500;
+}
+
+.select {
+  flex-shrink: 0;
+  width: 300px;
+}

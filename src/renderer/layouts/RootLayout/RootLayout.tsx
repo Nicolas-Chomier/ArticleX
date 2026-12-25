@@ -1,13 +1,9 @@
 import { NavLink, Outlet } from 'react-router';
 import { TitleBar } from '../../components/TitleBar/TitleBar';
+import { NAV_LINKS } from '../../lib/constants/navigation';
 import styles from './RootLayout.module.css';
 
-const links = [
-  { to: '/', label: 'Accueil' },
-  { to: '/settings', label: 'Paramètres' },
-];
-
-/** "Shell" de l'app : fenêtre arrondie + barre de titre + navigation + page courante. */
+/** "Shell" de l'app : trois îlots posés sur un cadre translucide, barre de titre, navigation et page courante. */
 export function RootLayout() {
   return (
     <div className={styles.shell}>
@@ -15,8 +11,11 @@ export function RootLayout() {
 
       <div className={styles.body}>
         <nav className={styles.sidebar}>
-          {links.map((link) => (
+          {NAV_LINKS.map((link) => (
             <NavLink key={link.to} to={link.to} end className={styles.link}>
+              <svg className={styles.icon} viewBox="0 0 24 24" aria-hidden="true">
+                <path d={link.icon} />
+              </svg>
               {link.label}
             </NavLink>
           ))}

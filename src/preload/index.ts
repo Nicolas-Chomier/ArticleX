@@ -17,10 +17,18 @@ const api: Api = {
       );
     },
   },
-  users: {
-    list: () => ipcRenderer.invoke(IPC.users.list),
-    create: (input) => ipcRenderer.invoke(IPC.users.create, input),
-    remove: (id) => ipcRenderer.invoke(IPC.users.remove, id),
+  articles: {
+    list: (filters, page) => ipcRenderer.invoke(IPC.articles.list, filters, page),
+  },
+  favorites: {
+    list: () => ipcRenderer.invoke(IPC.favorites.list),
+    add: (article) => ipcRenderer.invoke(IPC.favorites.add, article),
+    remove: (id) => ipcRenderer.invoke(IPC.favorites.remove, id),
+    translate: (id) => ipcRenderer.invoke(IPC.favorites.translate, id),
+  },
+  ai: {
+    getState: (id) => ipcRenderer.invoke(IPC.ai.getState, id),
+    saveModel: (id, model) => ipcRenderer.invoke(IPC.ai.saveModel, id, model),
   },
 };
 

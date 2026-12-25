@@ -1,11 +1,6 @@
 import { session, shell, type WebFrameMain } from 'electron';
+import { ALLOWED_EXTERNAL_ORIGINS } from './constants';
 import { APP_HOST, APP_SCHEME } from './protocol';
-
-/**
- * Domaines que l'app a le droit d'ouvrir dans le navigateur (liens target="_blank", window.open).
- * Ex. : ['https://github.com']
- */
-const ALLOWED_EXTERNAL_ORIGINS: string[] = [];
 
 /** Vrai si la frame est l'UI de l'app (serveur Vite en dev, app:// en prod). */
 export function isTrustedFrame(frame: WebFrameMain | null | undefined): boolean {

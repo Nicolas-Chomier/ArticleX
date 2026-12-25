@@ -1,0 +1,27 @@
+/* Aspect de base : celui des boutons de la barre de titre (cf. TitleBar). */
+.toggle:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+/* Soleil et lune superposés : seul celui du thème actif est visible. */
+.toggle .sun,
+.toggle .moon {
+  grid-area: 1 / 1;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition:
+    opacity 200ms,
+    transform 200ms;
+}
+
+.toggle[data-pressed] .sun,
+.toggle:not([data-pressed]) .moon {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.5);
+}

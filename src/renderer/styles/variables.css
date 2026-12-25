@@ -1,50 +1,59 @@
-/* Design tokens : thème sombre par défaut, clair si l'OS est en clair. */
+/* Design tokens : thème sombre par défaut, clair avec [data-theme='light'] (cf. lib/functions/theme.ts). */
 :root {
-  --window-margin: 10px; /* place laissée à l'ombre autour du shell */
-  --radius-window: 14px;
+  --window-margin: 10px; /* place laissée à l'ombre autour du cadre */
+  --island-gap: 6px; /* espace entre les îlots, et entre les îlots et le cadre */
+  --radius-frame: 12px;
+  --radius-window: 10px;
+  --radius-card: 10px;
   --radius-sm: 6px;
   --titlebar-height: 40px;
   --sidebar-width: 200px;
 
   --font: 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
 
-  --bg: rgb(22 22 26 / 0.94);
-  --bg-elevated: rgb(255 255 255 / 0.04);
-  --bg-hover: rgb(255 255 255 / 0.07);
-  --border: rgb(255 255 255 / 0.09);
-  --text: #ececf1;
-  --text-muted: #9a9aa6;
-  --accent: #7c6cff;
-  --accent-hover: #8f81ff;
-  --accent-text: #ffffff;
+  --bg-frame: rgb(44 44 48 / 0.6); /* cadre derrière les îlots, laisse voir le bureau */
+  --bg: #1a1a1c;
+  --bg-elevated: #202023;
+  --bg-hover: #29292d;
+  --border: #343438;
+  --border-island: rgb(255 255 255 / 0.04); /* contour des îlots, à peine visible */
+  --text: #ededee;
+  --text-muted: #a0a0a5;
+  --accent: #ededee;
+  --accent-hover: #ffffff;
+  --accent-text: #1a1a1c;
   --danger: #ff5f57;
   --warning: #febc2e;
   --success: #28c840;
   /* Doit tenir dans la marge (--window-margin), sinon elle est coupée au bord de la fenêtre. */
   --shadow: 0 2px 8px rgb(0 0 0 / 0.25);
+  /* Contours : ombres intérieures plutôt que des bordures. */
+  --outline: inset 0 0 0 1px var(--border);
 
   color-scheme: dark;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg: rgb(250 250 252 / 0.96);
-    --bg-elevated: rgb(0 0 0 / 0.03);
-    --bg-hover: rgb(0 0 0 / 0.06);
-    --border: rgb(0 0 0 / 0.08);
-    --text: #1c1c22;
-    --text-muted: #6b6b76;
-    --accent: #5b4bff;
-    --accent-hover: #4a39f0;
-    --shadow: 0 2px 8px rgb(0 0 0 / 0.1);
+:root[data-theme='light'] {
+  --bg-frame: rgb(214 214 219 / 0.6);
+  --bg: #f6f6f7;
+  --bg-elevated: #ffffff;
+  --bg-hover: #ececee;
+  --border: #d9d9dd;
+  --border-island: rgb(0 0 0 / 0.04);
+  --text: #1c1c1f;
+  --text-muted: #64646b;
+  --accent: #1c1c1f;
+  --accent-hover: #38383d;
+  --accent-text: #ffffff;
+  --warning: #e0a000; /* plus foncé : l'étoile reste visible sur fond blanc */
+  --shadow: 0 2px 8px rgb(0 0 0 / 0.1);
 
-    color-scheme: light;
-  }
+  color-scheme: light;
 }
 
-/* Fenêtre agrandie : le shell occupe tout l'écran. */
+/* Fenêtre agrandie : le cadre va jusqu'aux bords de l'écran. */
 :root[data-maximized] {
   --window-margin: 0px;
-  --radius-window: 0px;
-  --shadow: none;
+  --radius-frame: 0px;
+  --shadow: 0 0 transparent; /* pas « none » : combinée à --outline */
 }

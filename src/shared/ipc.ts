@@ -1,4 +1,5 @@
-import type { NewUser, User } from './types';
+import type { AiConnectorId, AiConnectorState } from './ai';
+import type { Article, ArticleFilters, ArticlesPage } from './types';
 
 /**
  * Noms des canaux IPC : source unique, utilisée par le main et le preload.
@@ -11,10 +12,18 @@ export const IPC = {
     close: 'window:close',
     maximizedChange: 'window:maximized-change',
   },
-  users: {
-    list: 'users:list',
-    create: 'users:create',
-    remove: 'users:remove',
+  articles: {
+    list: 'articles:list',
+  },
+  favorites: {
+    list: 'favorites:list',
+    add: 'favorites:add',
+    remove: 'favorites:remove',
+    translate: 'favorites:translate',
+  },
+  ai: {
+    getState: 'ai:get-state',
+    saveModel: 'ai:save-model',
   },
 } as const;
 
@@ -30,9 +39,22 @@ export interface Api {
     /** Appelé quand la fenêtre est agrandie ou restaurée. */
     onMaximizedChange(callback: (maximized: boolean) => void): void;
   };
-  users: {
-    list(): Promise<User[]>;
-    create(input: NewUser): Promise<User>;
-    remove(id: number): Promise<void>;
+  articles: {
+    /** Articles arXiv récents correspondant aux filtres. `page` commence à 0. */
+    list(filters: ArticleFilters, page: number): Promise<ArticlesPage>;
+  };
+  favorites: {
+    /** Tous les favoris, du dernier ajouté au plus ancien. */
+    list(): Promise<Article[]>;
+    add(article: Article): Promise<void>;
+    remove(id: string): Promise<void>;
+    /** Remplace en base le titre et le résumé par leur traduction française. */
+    translate(id: string): Promise<void>;
+  };
+  ai: {
+    /** Contacte l'IA et renvoie son état, même si elle est injoignable. */
+    getState(id: AiConnectorId): Promise<AiConnectorState>;
+    /** Connecte cette IA avec ce modèle, et déconnecte les autres. */
+    saveModel(id: AiConnectorId, model: string): Promise<void>;
   };
 }

@@ -1,6 +1,7 @@
 import { createHashRouter } from 'react-router';
 import { RootLayout } from './layouts/RootLayout/RootLayout';
 import { ErrorPage } from './pages/Error/ErrorPage';
+import { Favorites } from './pages/Favorites/Favorites';
 import { Home } from './pages/Home/Home';
 import { NotFound } from './pages/NotFound/NotFound';
 import { Settings } from './pages/Settings/Settings';
@@ -17,6 +18,7 @@ export const router = createHashRouter([
     ErrorBoundary: ErrorPage,
     children: [
       { index: true, Component: Home },
+      { path: 'favorites', Component: Favorites },
       { path: 'settings', Component: Settings },
       { path: '*', Component: NotFound },
     ],

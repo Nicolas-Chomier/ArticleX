@@ -5,13 +5,12 @@
   gap: 6px;
   height: 34px;
   padding: 0 14px;
-  border: 1px solid transparent;
+  border: 0;
   border-radius: var(--radius-sm);
   font-weight: 500;
   cursor: pointer;
   transition:
     background 120ms,
-    border-color 120ms,
     opacity 120ms;
 }
 
@@ -31,7 +30,7 @@
 
 .button[data-variant='ghost'] {
   background: transparent;
-  border-color: var(--border);
+  box-shadow: var(--outline);
 }
 
 .button[data-variant='ghost']:hover:not(:disabled) {

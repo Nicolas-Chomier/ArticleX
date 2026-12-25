@@ -1,3 +1,4 @@
+import { ThemeToggle } from '../ThemeToggle/ThemeToggle';
 import styles from './TitleBar.module.css';
 
 /**
@@ -12,6 +13,7 @@ export function TitleBar({ title }: { title: string }) {
       <span className={styles.title}>{title}</span>
 
       <div className={styles.controls}>
+        <ThemeToggle />
         <button className={styles.minimize} onClick={minimize} aria-label="Réduire">
           <svg viewBox="0 0 10 10" aria-hidden>
             <path d="M1 5h8" />

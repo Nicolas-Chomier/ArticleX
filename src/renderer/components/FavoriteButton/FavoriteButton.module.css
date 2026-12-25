@@ -1,0 +1,37 @@
+/* Poussée à droite ; la marge négative aligne l'icône, et non sa zone de clic, sur le bord. */
+.favorite,
+.remove {
+  display: flex;
+  align-items: center;
+  margin-right: -4px;
+  margin-left: auto;
+  padding: 0 4px;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 120ms;
+}
+
+.favorite:hover,
+.favorite[aria-pressed='true'] {
+  color: var(--warning);
+}
+
+.remove:hover {
+  color: var(--danger);
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.75;
+}
+
+.favorite[aria-pressed='true'] .icon {
+  fill: currentcolor;
+}

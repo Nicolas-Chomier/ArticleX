@@ -1,11 +1,9 @@
-.page {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+.link {
+  color: var(--text);
+  text-decoration: underline;
 }
 
-.title {
-  font-size: 26px;
-  font-weight: 650;
-  letter-spacing: -0.02em;
+.loadMore {
+  display: flex;
+  justify-content: center;
 }
