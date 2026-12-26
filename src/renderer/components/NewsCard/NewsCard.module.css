@@ -2,6 +2,11 @@
   composes: card from '../../styles/card.module.css';
 }
 
+/* Actu déjà ouverte : tout est grisé sauf les boutons. */
+.card[data-read] > :not(.footer) {
+  opacity: 0.45;
+}
+
 .header {
   composes: header from '../../styles/card.module.css';
 }

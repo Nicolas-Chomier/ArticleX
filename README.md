@@ -148,6 +148,8 @@ macOS demande en plus un fichier `assets/icon.icns`.
 | `hooks/useSetting.ts`           | Réglage mémorisé, base des hooks de choix                                     |
 | `hooks/useCategories.ts`        | Catégories choisies                                                           |
 | `hooks/useKeywords.ts`          | Mots-clés choisis                                                             |
+| `hooks/useAiOnly.ts`            | Filtre « Seulement l'IA » des actus                                           |
+| `hooks/useReadNews.ts`          | Actus déjà ouvertes                                                           |
 | `hooks/useNewsFeeds.ts`         | Sites d'actualité choisis                                                     |
 | `hooks/usePeriod.ts`            | Période choisie                                                               |
 | `hooks/useTheme.ts`             | Mode nuit                                                                     |
@@ -158,13 +160,13 @@ macOS demande en plus un fichier `assets/icon.icns`.
 | `lib/functions/errors.ts`       | Message lisible d'une erreur IPC                                              |
 | `lib/functions/categories.ts`   | Lit et mémorise les catégories choisies                                       |
 | `lib/functions/keywords.ts`     | Lit et mémorise les mots-clés choisis                                         |
-| `lib/functions/news.ts`         | Lit et mémorise les sites d'actualité choisis                                 |
+| `lib/functions/news.ts`         | Sites choisis, filtre IA et actus lues                                        |
 | `lib/functions/period.ts`       | Lit et mémorise la période choisie                                            |
 | `lib/functions/storage.ts`      | Lecture et écriture de listes dans le localStorage                            |
 | `lib/functions/articles.ts`     | Pagination des articles                                                       |
 | `lib/functions/format.ts`       | Mise en forme des dates, des auteurs et de la période                         |
 | `lib/constants/articles.ts`     | Auteurs affichés, durée et clé du cache                                       |
-| `lib/constants/news.ts`         | Sites par défaut, durée et clé du cache                                       |
+| `lib/constants/news.ts`         | Sites par défaut, mots du filtre IA, durée et clés du cache                   |
 | `lib/constants/filters.ts`      | Catégories et mots-clés par défaut                                            |
 | `lib/constants/ai.ts`           | Logos des IA et clé du cache                                                  |
 | `lib/constants/icons.ts`        | Icônes partagées                                                              |

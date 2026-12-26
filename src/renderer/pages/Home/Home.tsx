@@ -3,15 +3,28 @@ import { Message } from '../../components/Message/Message';
 import { NewsGrid } from '../../components/NewsGrid/NewsGrid';
 import { Page } from '../../components/Page/Page';
 import { SettingsLink } from '../../components/SettingsLink/SettingsLink';
+import { useAiOnly } from '../../hooks/useAiOnly';
 import { useNews } from '../../hooks/useNews';
 import { useNewsFeeds } from '../../hooks/useNewsFeeds';
 
 export function Home() {
   const { newsFeeds } = useNewsFeeds();
-  const { data: news, isError, isFetching, refetch } = useNews(newsFeeds);
+  const { isAiOnly } = useAiOnly();
+  const { data: news, isError, isFetching, refetch } = useNews(newsFeeds, isAiOnly);
 
   return (
-    <Page title="Actualités">
+    <Page
+      title="Actualités"
+      action={
+        <Button
+          variant="ghost"
+          disabled={isFetching || newsFeeds.length === 0}
+          onClick={() => void refetch()}
+        >
+          {isFetching ? 'Chargement…' : 'Rafraîchir'}
+        </Button>
+      }
+    >
       {newsFeeds.length === 0 && (
         <Message>
           Aucun site choisi. <SettingsLink />

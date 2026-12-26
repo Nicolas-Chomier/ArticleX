@@ -9,6 +9,9 @@ interface NewsCardProps {
   onToggleFavorite: () => void;
   /** Page Favoris : une poubelle remplace l'étoile. */
   isRemovable?: boolean;
+  /** Actu déjà ouverte : la carte est grisée. */
+  isRead: boolean;
+  onRead: () => void;
 }
 
 export function NewsCard({
@@ -16,9 +19,11 @@ export function NewsCard({
   isFavorite,
   onToggleFavorite,
   isRemovable = false,
+  isRead,
+  onRead,
 }: NewsCardProps) {
   return (
-    <article className={styles.card}>
+    <article className={styles.card} data-read={isRead || undefined}>
       <header className={styles.header}>
         <span className={styles.source} style={{ '--feed-color': item.feed.color }}>
           {item.feed.label}
@@ -37,7 +42,8 @@ export function NewsCard({
           href={item.url}
           target="_blank"
           rel="noreferrer"
-          aria-label={`Lire : ${item.title}`}
+          aria-label={`Lire : ${item.title}${isRead ? ' (déjà lue)' : ''}`}
+          onClick={onRead}
         >
           Lire
         </a>

@@ -7,12 +7,14 @@ import { CheckboxPicker } from '../../components/CheckboxPicker/CheckboxPicker';
 import { Page } from '../../components/Page/Page';
 import { PeriodSlider } from '../../components/PeriodSlider/PeriodSlider';
 import { Section } from '../../components/Section/Section';
+import { useAiOnly } from '../../hooks/useAiOnly';
 import { useCategories } from '../../hooks/useCategories';
 import { useKeywords } from '../../hooks/useKeywords';
 import { useNewsFeeds } from '../../hooks/useNewsFeeds';
 import { usePeriod } from '../../hooks/usePeriod';
 import { useRefreshArticles } from '../../hooks/useRefreshArticles';
 import { CATEGORY_OPTIONS } from '../../lib/constants/filters';
+import { AI_ONLY_OPTION } from '../../lib/constants/news';
 import styles from './Settings.module.css';
 
 export function Settings() {
@@ -20,6 +22,7 @@ export function Settings() {
   const { keywords, changeKeywords } = useKeywords();
   const { periodDays, changePeriod } = usePeriod();
   const { newsFeeds, changeNewsFeeds } = useNewsFeeds();
+  const { isAiOnly, changeAiOnly } = useAiOnly();
   const refresh = useRefreshArticles({ categories, keywords, periodDays });
 
   return (
@@ -30,6 +33,18 @@ export function Settings() {
           options={NEWS_FEEDS}
           value={newsFeeds}
           onChange={changeNewsFeeds}
+        />
+      </Section>
+
+      <Section
+        title="Filtre des actus"
+        description="Garde les actus qui parlent d'IA. Le Monde (IA) et ActuIA sont toujours affichés en entier."
+      >
+        <CheckboxPicker
+          label="Filtre des actus"
+          options={[AI_ONLY_OPTION]}
+          value={isAiOnly ? [AI_ONLY_OPTION.id] : []}
+          onChange={(checked) => changeAiOnly(checked.length > 0)}
         />
       </Section>
 

@@ -5,4 +5,6 @@ export const STORAGE_KEYS = {
   keywords: 'keywords',
   period: 'period',
   newsFeeds: 'news-feeds',
+  aiOnly: 'ai-only',
+  readNews: 'read-news',
 } as const;
