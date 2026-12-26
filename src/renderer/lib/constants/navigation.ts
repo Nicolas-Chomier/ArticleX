@@ -8,14 +8,14 @@ export const NAV_LINKS = [
     icon: 'M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2h-1M7 9h7M7 12h7M7 15h4',
   },
   {
-    to: '/favorites',
-    label: 'Favoris',
-    icon: ICONS.star,
-  },
-  {
     to: '/scientific-articles',
     label: 'Articles scientifiques',
     icon: 'M9 3h6M10 3v6.5L4.8 18a2 2 0 0 0 1.7 3h11a2 2 0 0 0 1.7-3L14 9.5V3M7.5 15h9',
+  },
+  {
+    to: '/favorites',
+    label: 'Favoris',
+    icon: ICONS.star,
   },
   {
     to: '/settings',
