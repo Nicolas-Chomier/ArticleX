@@ -24,16 +24,25 @@ export function Settings() {
 
   return (
     <Page title="Paramètres">
+      <Section title="Actus" description="L'accueil affiche les sites cochés.">
+        <CheckboxPicker
+          label="Actus"
+          options={NEWS_FEEDS}
+          value={newsFeeds}
+          onChange={changeNewsFeeds}
+        />
+      </Section>
+
       <Section
         title="Période"
-        description="Ancienneté maximale des articles. arXiv publie peu le week-end."
+        description="Ancienneté maximale des articles scientifiques. arXiv publie peu le week-end."
       >
         <PeriodSlider value={periodDays} onChange={changePeriod} />
       </Section>
 
       <Section
         title="Catégories"
-        description="L'accueil affiche les articles récents des catégories cochées."
+        description="La page Articles scientifiques affiche les catégories cochées."
       >
         <CheckboxPicker
           label="Catégories"
@@ -56,7 +65,7 @@ export function Settings() {
       </Section>
 
       <Section
-        title="Articles"
+        title="Articles scientifiques"
         description="Les articles sont gardés 1 h en mémoire. Rafraîchis-les pour rappeler arXiv tout de suite."
       >
         <div className={styles.refresh}>
@@ -72,15 +81,6 @@ export function Settings() {
             {refresh.isError && 'Échec : vérifie ta connexion puis réessaie.'}
           </p>
         </div>
-      </Section>
-
-      <Section title="Actus" description="La page Actu affiche les sites cochés.">
-        <CheckboxPicker
-          label="Actus"
-          options={NEWS_FEEDS}
-          value={newsFeeds}
-          onChange={changeNewsFeeds}
-        />
       </Section>
 
       <Section

@@ -22,15 +22,15 @@ export function Favorites() {
         <Message>Aucun favori pour l'instant.</Message>
       )}
 
-      {!!favorites?.length && (
-        <Section title="Articles">
-          <ArticleGrid articles={favorites} selectedCategories={categories} isRemovable />
-        </Section>
-      )}
-
       {!!newsFavorites?.length && (
         <Section title="Actus">
           <NewsGrid news={newsFavorites} isRemovable />
+        </Section>
+      )}
+
+      {!!favorites?.length && (
+        <Section title="Articles scientifiques">
+          <ArticleGrid articles={favorites} selectedCategories={categories} isRemovable />
         </Section>
       )}
     </Page>

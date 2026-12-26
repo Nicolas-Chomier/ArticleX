@@ -14,7 +14,7 @@ function getNextPage(lastPage: ArticlesPage, pages: ArticlesPage[]): number | un
   return lastPage.articles.length > 0 && loaded < lastPage.total ? pages.length : undefined;
 }
 
-/** Requête partagée par l'accueil (affichage) et les paramètres (rafraîchissement). */
+/** Requête partagée par la page Articles scientifiques (affichage) et les paramètres (rafraîchissement). */
 export function articlesQuery(filters: ArticleFilters) {
   return infiniteQueryOptions({
     // Triés : cocher les mêmes cases dans un autre ordre réutilise le cache.

@@ -1,5 +1,5 @@
 /**
- * Sites de la page Actu, à cocher dans les paramètres. Pour ajouter un site au format RSS :
+ * Sites d'actualité de l'accueil, à cocher dans les paramètres. Pour ajouter un site au format RSS :
  * une ligne ici suffit. `color` : couleur de son étiquette sur les cartes.
  */
 export const NEWS_FEEDS = [

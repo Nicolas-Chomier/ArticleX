@@ -1,10 +1,10 @@
 import { createHashRouter } from 'react-router';
 import { RootLayout } from './layouts/RootLayout/RootLayout';
-import { Actu } from './pages/Actu/Actu';
 import { ErrorPage } from './pages/Error/ErrorPage';
 import { Favorites } from './pages/Favorites/Favorites';
 import { Home } from './pages/Home/Home';
 import { NotFound } from './pages/NotFound/NotFound';
+import { ScientificArticles } from './pages/ScientificArticles/ScientificArticles';
 import { Settings } from './pages/Settings/Settings';
 
 /**
@@ -20,7 +20,7 @@ export const router = createHashRouter([
     children: [
       { index: true, Component: Home },
       { path: 'favorites', Component: Favorites },
-      { path: 'actu', Component: Actu },
+      { path: 'scientific-articles', Component: ScientificArticles },
       { path: 'settings', Component: Settings },
       { path: '*', Component: NotFound },
     ],

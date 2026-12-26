@@ -115,9 +115,9 @@ macOS demande en plus un fichier `assets/icon.icns`.
 | `main.tsx`                      | Point d'entrée React (Query + Router)                                         |
 | `router.tsx`                    | Déclaration des routes (hash router)                                          |
 | `layouts/RootLayout/`           | Cadre de l'app : barre de titre, menu, page                                   |
-| `pages/Home/`                   | Page d'accueil : articles récents                                             |
+| `pages/Home/`                   | Page d'accueil : actualités des flux RSS                                      |
 | `pages/Favorites/`              | Articles et actus favoris                                                     |
-| `pages/Actu/`                   | Actualités des flux RSS                                                       |
+| `pages/ScientificArticles/`     | Articles scientifiques récents (arXiv)                                        |
 | `pages/Settings/`               | Page paramètres : période, catégories, mots-clés, rafraîchissement, actus, IA |
 | `pages/NotFound/`               | Page 404                                                                      |
 | `pages/Error/`                  | Page affichée en cas d'erreur                                                 |
@@ -187,7 +187,7 @@ hook → window.api → IPC → service → repository → SQLite
 ## Sécurité
 
 - Domaines appelables en HTTP : `API_ORIGINS` dans `vite.renderer.config.mts`.
-- Sites de la page Actu : `NEWS_FEEDS` dans `src/shared/news.ts` (leurs liens sont autorisés automatiquement).
+- Sites d'actualité de l'accueil : `NEWS_FEEDS` dans `src/shared/news.ts` (leurs liens sont autorisés automatiquement).
 - Domaines ouvrables dans le navigateur : `ALLOWED_EXTERNAL_ORIGINS` dans `src/main/constants.ts`.
 - Nouveaux handlers IPC : utiliser `secureHandle` / `secureOn` (`src/main/ipc/secure.ts`), jamais `ipcMain` directement.
 
