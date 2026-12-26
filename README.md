@@ -5,21 +5,44 @@ Electron + React + TypeScript, avec SQLite.
 ## Installer l'app (Windows)
 
 1. Installe [Git](https://git-scm.com/downloads) et [Node.js](https://nodejs.org) (version 24 ou plus).
-2. Ouvre PowerShell et lance ces commandes une par une :
+2. Ouvre PowerShell dans le dossier où tu veux garder l'app, puis lance ces commandes une par une :
 
    ```powershell
    git clone https://github.com/Nicolas-Chomier/ArticleX.git
    cd ArticleX
    npm.cmd install
-   npm.cmd run make
-   explorer out\make\squirrel.windows\x64
+   npx.cmd install-electron
+   npm.cmd run package
    ```
 
-3. Dans le dossier qui s'ouvre, double-clique sur `ArticleX-1.0.0 Setup.exe`.
+3. Copie ce bloc en entier pour créer le raccourci sur le bureau :
 
-L'app s'installe et son raccourci « ArticleX » apparaît sur le bureau.
+   ```powershell
+   $raccourci = (New-Object -ComObject WScript.Shell).CreateShortcut("$([Environment]::GetFolderPath('Desktop'))\ArticleX.lnk")
+   $raccourci.TargetPath = "$PWD\node_modules\electron\dist\electron.exe"
+   $raccourci.Arguments = "`"$PWD\out\ArticleX-win32-x64\resources\app.asar`""
+   $raccourci.IconLocation = "$PWD\assets\icon.ico"
+   $raccourci.Save()
+   ```
 
-Si Windows affiche un avertissement : **Informations complémentaires** → **Exécuter quand même**.
+4. Double-clique sur « ArticleX » sur le bureau.
+
+Garde le dossier `ArticleX` à sa place : le raccourci en a besoin.
+
+### Mettre à jour
+
+Ferme l'app, puis dans le dossier `ArticleX` :
+
+```powershell
+git pull
+npm.cmd install
+npx.cmd install-electron
+npm.cmd run package
+```
+
+### Pourquoi pas un installeur ?
+
+`npm.cmd run make` en crée un dans `out\make`, mais il n'est pas signé : Windows peut le bloquer (Contrôle intelligent des applications).
 
 ## Commandes
 

@@ -56,6 +56,6 @@
   },
   "allowScripts": {
     "electron-winstaller@5.4.4": true,
-    "better-sqlite3@13.2.0": true
+    "better-sqlite3@13.2.0": false
   }
 }
