@@ -12,7 +12,7 @@ interface NewsGridProps {
 
 /** Grille d'actus, avec ajout et retrait des favoris. */
 export function NewsGrid({ news, isRemovable }: NewsGridProps) {
-  const { isNewsFavorite, toggleNewsFavorite } = useNewsFavorites();
+  const { isFavorite, toggleFavorite } = useNewsFavorites();
   const { isRead, markAsRead } = useReadNews();
 
   return (
@@ -21,8 +21,8 @@ export function NewsGrid({ news, isRemovable }: NewsGridProps) {
         <NewsCard
           key={item.url}
           item={item}
-          isFavorite={isNewsFavorite(item.url)}
-          onToggleFavorite={() => toggleNewsFavorite(item)}
+          isFavorite={isFavorite(item.url)}
+          onToggleFavorite={() => toggleFavorite(item)}
           isRemovable={isRemovable}
           isRead={!isRemovable && isRead(item.url)}
           onRead={() => markAsRead(item.url)}

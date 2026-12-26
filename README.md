@@ -85,6 +85,7 @@ macOS demande en plus un fichier `assets/icon.icns`.
 | `services/ai/types.ts`                  | Contrat commun aux connecteurs IA                          |
 | `db/client.ts`                          | Ouvre et ferme la base SQLite                              |
 | `db/migrations.ts`                      | Liste des changements du schéma SQL                        |
+| `db/testUserData.ts`                    | Dossier temporaire pour les tests de la base               |
 | `db/migrate.ts`                         | Applique les migrations manquantes au démarrage            |
 | `db/repositories/favorites.repo.ts`     | Requêtes SQL de la table `favorites`                       |
 | `db/repositories/newsFavorites.repo.ts` | Requêtes SQL de la table `news_favorites`                  |
@@ -126,6 +127,7 @@ macOS demande en plus un fichier `assets/icon.icns`.
 | `components/ThemeToggle/`       | Bouton soleil / lune (mode nuit)                                              |
 | `components/Page/`              | Mise en page commune : titre et contenu                                       |
 | `components/Message/`           | Message centré : vide, chargement ou erreur                                   |
+| `components/LoadError/`         | Échec d'un chargement, avec « Réessayer »                                     |
 | `components/CardGrid/`          | Grille de cartes (articles et actus)                                          |
 | `components/ArticleGrid/`       | Grille d'articles                                                             |
 | `components/NewsGrid/`          | Grille d'actus                                                                |
@@ -142,6 +144,7 @@ macOS demande en plus un fichier `assets/icon.icns`.
 | `hooks/useArticles.ts`          | Articles arXiv récents, page par page                                         |
 | `hooks/useNews.ts`              | Actus des flux RSS                                                            |
 | `hooks/useFavorites.ts`         | Lit / ajoute / retire les favoris en base                                     |
+| `hooks/useFavoriteList.ts`      | Base commune des deux hooks de favoris                                        |
 | `hooks/useNewsFavorites.ts`     | Lit / ajoute / retire les actus en favori                                     |
 | `hooks/useAiConnector.ts`       | État d'un connecteur IA et choix du modèle                                    |
 | `hooks/useTranslateFavorite.ts` | Traduit un favori et recharge la liste                                        |

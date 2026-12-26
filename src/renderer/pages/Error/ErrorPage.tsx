@@ -18,12 +18,8 @@ export function ErrorPage() {
         {message}
       </pre>
       <div className={styles.actions}>
-        <Button variant="ghost" onClick={() => window.location.reload()}>
-          Recharger
-        </Button>
-        <Button variant="ghost" onClick={() => window.api.window.close()}>
-          Fermer
-        </Button>
+        <Button onClick={() => window.location.reload()}>Recharger</Button>
+        <Button onClick={() => window.api.window.close()}>Fermer</Button>
       </div>
     </div>
   );

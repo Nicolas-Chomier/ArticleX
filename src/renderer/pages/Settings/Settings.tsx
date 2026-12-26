@@ -85,7 +85,6 @@ export function Settings() {
       >
         <div className={styles.refresh}>
           <Button
-            variant="ghost"
             disabled={refresh.isPending || categories.length === 0}
             onClick={() => refresh.mutate()}
           >

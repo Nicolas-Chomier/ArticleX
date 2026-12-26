@@ -1,16 +1,12 @@
-import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { NEWS_FEEDS } from '../../shared/news';
 import type { NewsItem } from '../../shared/types';
 import { closeDatabase, openDatabase } from '../db/client';
+import { createUserData, getUserData, removeUserData } from '../db/testUserData';
 import { newsFavoritesService } from './newsFavorites.service';
 
-let userData: string;
-
 // Hors d'Electron : la base est créée dans un dossier temporaire.
-vi.mock('electron', () => ({ app: { getPath: () => userData } }));
+vi.mock('electron', () => ({ app: { getPath: () => getUserData() } }));
 
 const item: NewsItem = {
   title: "L'actu",
@@ -21,14 +17,12 @@ const item: NewsItem = {
 };
 
 beforeEach(() => {
-  vi.spyOn(console, 'log').mockImplementation(() => {});
-  userData = fs.mkdtempSync(path.join(os.tmpdir(), 'news-favorites-test-'));
+  createUserData();
   openDatabase();
 });
 
 afterEach(() => {
-  closeDatabase();
-  fs.rmSync(userData, { recursive: true, force: true });
+  removeUserData();
   vi.restoreAllMocks();
 });
 

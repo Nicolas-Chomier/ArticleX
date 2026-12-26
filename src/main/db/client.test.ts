@@ -1,24 +1,20 @@
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { closeDatabase, getDb, openDatabase } from './client';
 import { migrations } from './migrations';
 import { settingsRepo } from './repositories/settings.repo';
-
-let userData: string;
+import { createUserData, getUserData, removeUserData } from './testUserData';
 
 // Hors d'Electron : la base est créée dans un dossier temporaire.
-vi.mock('electron', () => ({ app: { getPath: () => userData } }));
+vi.mock('electron', () => ({ app: { getPath: () => getUserData() } }));
 
 beforeEach(() => {
-  vi.spyOn(console, 'log').mockImplementation(() => {});
-  userData = fs.mkdtempSync(path.join(os.tmpdir(), 'db-test-'));
+  createUserData();
 });
 
 afterEach(() => {
-  closeDatabase();
-  fs.rmSync(userData, { recursive: true, force: true });
+  removeUserData();
 });
 
 describe('base de données', () => {
@@ -33,7 +29,7 @@ describe('base de données', () => {
   });
 
   it('signale un fichier illisible', () => {
-    fs.writeFileSync(path.join(userData, 'app.db'), 'pas une base '.repeat(500));
+    fs.writeFileSync(path.join(getUserData(), 'app.db'), 'pas une base '.repeat(500));
     expect(() => openDatabase()).toThrow('file is not a database');
   });
 });

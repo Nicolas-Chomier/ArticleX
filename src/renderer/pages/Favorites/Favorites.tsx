@@ -10,7 +10,7 @@ import { useNewsFavorites } from '../../hooks/useNewsFavorites';
 export function Favorites() {
   const { categories } = useCategories();
   const { favorites, isError: isArticlesError } = useFavorites();
-  const { newsFavorites, isError: isNewsError } = useNewsFavorites();
+  const { favorites: newsFavorites, isError: isNewsError } = useNewsFavorites();
 
   return (
     <Page title="Favoris">

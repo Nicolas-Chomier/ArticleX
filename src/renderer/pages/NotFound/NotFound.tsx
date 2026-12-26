@@ -9,9 +9,7 @@ export function NotFound() {
     <div className={styles.page}>
       <h1 className={styles.code}>404</h1>
       <p className={styles.muted}>Cette page n'existe pas.</p>
-      <Button variant="ghost" onClick={() => navigate('/')}>
-        Retour à l'accueil
-      </Button>
+      <Button onClick={() => navigate('/')}>Retour à l'accueil</Button>
     </div>
   );
 }

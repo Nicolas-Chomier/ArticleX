@@ -42,7 +42,7 @@ export function AiConnectorCard({ connector }: AiConnectorCardProps) {
           >
             {formatAiStatus(isChecking, isAvailable, isConnected)}
           </p>
-          <Button variant="ghost" disabled={isChecking} onClick={() => void check()}>
+          <Button disabled={isChecking} onClick={() => void check()}>
             Tester la connexion
           </Button>
         </div>

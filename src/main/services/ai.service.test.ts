@@ -1,16 +1,12 @@
-import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { AiConnectorId } from '../../shared/ai';
 import { closeDatabase, openDatabase } from '../db/client';
+import { createUserData, getUserData, removeUserData } from '../db/testUserData';
 import { aiService } from './ai.service';
 import { claudeCode } from './ai/claudeCode';
 
-let userData: string;
-
 // Hors d'Electron : la base est créée dans un dossier temporaire.
-vi.mock('electron', () => ({ app: { getPath: () => userData } }));
+vi.mock('electron', () => ({ app: { getPath: () => getUserData() } }));
 
 const fetchMock = vi.fn<typeof fetch>();
 const respondWith = (...names: string[]) =>
@@ -19,15 +15,13 @@ const respondWith = (...names: string[]) =>
   );
 
 beforeEach(() => {
-  vi.spyOn(console, 'log').mockImplementation(() => {});
   vi.stubGlobal('fetch', fetchMock);
-  userData = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-test-'));
+  createUserData();
   openDatabase();
 });
 
 afterEach(() => {
-  closeDatabase();
-  fs.rmSync(userData, { recursive: true, force: true });
+  removeUserData();
   fetchMock.mockReset();
   vi.unstubAllGlobals();
 });

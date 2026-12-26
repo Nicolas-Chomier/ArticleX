@@ -1,16 +1,12 @@
-import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Article } from '../../shared/types';
 import { closeDatabase, openDatabase } from '../db/client';
+import { createUserData, getUserData, removeUserData } from '../db/testUserData';
 import { aiService } from './ai.service';
 import { favoritesService } from './favorites.service';
 
-let userData: string;
-
 // Hors d'Electron : la base est créée dans un dossier temporaire.
-vi.mock('electron', () => ({ app: { getPath: () => userData } }));
+vi.mock('electron', () => ({ app: { getPath: () => getUserData() } }));
 
 const article: Article = {
   id: '2612.00001v1',
@@ -25,14 +21,12 @@ const article: Article = {
 };
 
 beforeEach(() => {
-  vi.spyOn(console, 'log').mockImplementation(() => {});
-  userData = fs.mkdtempSync(path.join(os.tmpdir(), 'favorites-test-'));
+  createUserData();
   openDatabase();
 });
 
 afterEach(() => {
-  closeDatabase();
-  fs.rmSync(userData, { recursive: true, force: true });
+  removeUserData();
   vi.restoreAllMocks();
 });
 

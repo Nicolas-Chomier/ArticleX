@@ -1,5 +1,6 @@
 import { ArticleGrid } from '../../components/ArticleGrid/ArticleGrid';
 import { Button } from '../../components/Button/Button';
+import { LoadError } from '../../components/LoadError/LoadError';
 import { Message } from '../../components/Message/Message';
 import { Page } from '../../components/Page/Page';
 import { SettingsLink } from '../../components/SettingsLink/SettingsLink';
@@ -36,17 +37,15 @@ export function ScientificArticles() {
       {!data && isFetching && <Message role="status">Chargement des articles…</Message>}
 
       {isError && !isFetching && (
-        <Message role="alert">
-          <p>Impossible de charger les articles. Vérifie ta connexion puis réessaie.</p>
-          <Button variant="ghost" onClick={() => void (data ? fetchNextPage() : refetch())}>
-            Réessayer
-          </Button>
-        </Message>
+        <LoadError
+          subject="les articles"
+          onRetry={() => void (data ? fetchNextPage() : refetch())}
+        />
       )}
 
       {canLoadMore && (
         <div className={styles.loadMore}>
-          <Button variant="ghost" disabled={isFetching} onClick={() => void fetchNextPage()}>
+          <Button disabled={isFetching} onClick={() => void fetchNextPage()}>
             {isFetchingNextPage ? 'Chargement…' : 'Charger plus'}
           </Button>
         </div>
