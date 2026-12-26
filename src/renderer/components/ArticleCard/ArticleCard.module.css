@@ -53,29 +53,10 @@
   overflow-wrap: anywhere;
 }
 
-/* Collé en bas : les liens restent alignés entre les cartes d'une même ligne. */
 .footer {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: auto;
-  padding-top: 4px;
+  composes: footer from '../../styles/card.module.css';
 }
 
 .link {
-  padding: 6px 15px;
-  box-shadow: var(--outline);
-  border-radius: var(--radius-sm);
-  font-size: 13px;
-  font-weight: 500;
-  transition:
-    background 120ms,
-    box-shadow 120ms,
-    color 120ms;
-}
-
-.link:hover {
-  box-shadow: none;
-  background: var(--accent);
-  color: var(--accent-text);
+  composes: link from '../../styles/card.module.css';
 }

@@ -1,8 +1,8 @@
 import type { Article } from '../../shared/types';
 import { favoritesRepo } from '../db/repositories/favorites.repo';
 import { aiService } from './ai.service';
+import { isDate, isText } from './validation';
 
-const isText = (value: unknown): value is string => typeof value === 'string' && value !== '';
 const isTextList = (value: unknown): value is string[] =>
   Array.isArray(value) && value.every(isText);
 
@@ -14,8 +14,7 @@ function isArticle(value: Article | null | undefined): value is Article {
     typeof value.summary === 'string' &&
     isTextList(value.authors) &&
     isTextList(value.categories) &&
-    isText(value.publishedAt) &&
-    !Number.isNaN(Date.parse(value.publishedAt))
+    isDate(value.publishedAt)
   );
 }
 

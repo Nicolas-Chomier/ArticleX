@@ -1,7 +1,6 @@
 import { Button } from '../../components/Button/Button';
-import { CardGrid } from '../../components/CardGrid/CardGrid';
 import { Message } from '../../components/Message/Message';
-import { NewsCard } from '../../components/NewsCard/NewsCard';
+import { NewsGrid } from '../../components/NewsGrid/NewsGrid';
 import { Page } from '../../components/Page/Page';
 import { SettingsLink } from '../../components/SettingsLink/SettingsLink';
 import { useNews } from '../../hooks/useNews';
@@ -32,13 +31,7 @@ export function Actu() {
 
       {news?.length === 0 && <Message>Aucune actu pour l'instant.</Message>}
 
-      {news && (
-        <CardGrid>
-          {news.map((item) => (
-            <NewsCard key={item.url} item={item} />
-          ))}
-        </CardGrid>
-      )}
+      {news && <NewsGrid news={news} />}
     </Page>
   );
 }

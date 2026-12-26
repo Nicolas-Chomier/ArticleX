@@ -29,6 +29,11 @@ const api: Api = {
     remove: (id) => ipcRenderer.invoke(IPC.favorites.remove, id),
     translate: (id) => ipcRenderer.invoke(IPC.favorites.translate, id),
   },
+  newsFavorites: {
+    list: () => ipcRenderer.invoke(IPC.newsFavorites.list),
+    add: (item) => ipcRenderer.invoke(IPC.newsFavorites.add, item),
+    remove: (url) => ipcRenderer.invoke(IPC.newsFavorites.remove, url),
+  },
   ai: {
     getState: (id) => ipcRenderer.invoke(IPC.ai.getState, id),
     saveModel: (id, model) => ipcRenderer.invoke(IPC.ai.saveModel, id, model),

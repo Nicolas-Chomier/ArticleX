@@ -25,6 +25,11 @@ export const IPC = {
     remove: 'favorites:remove',
     translate: 'favorites:translate',
   },
+  newsFavorites: {
+    list: 'news-favorites:list',
+    add: 'news-favorites:add',
+    remove: 'news-favorites:remove',
+  },
   ai: {
     getState: 'ai:get-state',
     saveModel: 'ai:save-model',
@@ -58,6 +63,12 @@ export interface Api {
     remove(id: string): Promise<void>;
     /** Remplace en base le titre et le résumé par leur traduction française. */
     translate(id: string): Promise<void>;
+  };
+  newsFavorites: {
+    /** Toutes les actus en favori, de la dernière ajoutée à la plus ancienne. */
+    list(): Promise<NewsItem[]>;
+    add(item: NewsItem): Promise<void>;
+    remove(url: string): Promise<void>;
   };
   ai: {
     /** Contacte l'IA et renvoie son état, même si elle est injoignable. */

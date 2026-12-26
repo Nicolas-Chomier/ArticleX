@@ -6,7 +6,7 @@ import { Button } from '../../components/Button/Button';
 import { CheckboxPicker } from '../../components/CheckboxPicker/CheckboxPicker';
 import { Page } from '../../components/Page/Page';
 import { PeriodSlider } from '../../components/PeriodSlider/PeriodSlider';
-import { SettingsSection } from '../../components/SettingsSection/SettingsSection';
+import { Section } from '../../components/Section/Section';
 import { useCategories } from '../../hooks/useCategories';
 import { useKeywords } from '../../hooks/useKeywords';
 import { useNewsFeeds } from '../../hooks/useNewsFeeds';
@@ -24,14 +24,14 @@ export function Settings() {
 
   return (
     <Page title="Paramètres">
-      <SettingsSection
+      <Section
         title="Période"
         description="Ancienneté maximale des articles. arXiv publie peu le week-end."
       >
         <PeriodSlider value={periodDays} onChange={changePeriod} />
-      </SettingsSection>
+      </Section>
 
-      <SettingsSection
+      <Section
         title="Catégories"
         description="L'accueil affiche les articles récents des catégories cochées."
       >
@@ -41,9 +41,9 @@ export function Settings() {
           value={categories}
           onChange={changeCategories}
         />
-      </SettingsSection>
+      </Section>
 
-      <SettingsSection
+      <Section
         title="Mots-clés"
         description="Garde les articles qui contiennent au moins un des mots cochés. Rien de coché : pas de filtre."
       >
@@ -53,9 +53,9 @@ export function Settings() {
           value={keywords}
           onChange={changeKeywords}
         />
-      </SettingsSection>
+      </Section>
 
-      <SettingsSection
+      <Section
         title="Articles"
         description="Les articles sont gardés 1 h en mémoire. Rafraîchis-les pour rappeler arXiv tout de suite."
       >
@@ -72,25 +72,25 @@ export function Settings() {
             {refresh.isError && 'Échec : vérifie ta connexion puis réessaie.'}
           </p>
         </div>
-      </SettingsSection>
+      </Section>
 
-      <SettingsSection title="Actus" description="La page Actu affiche les sites cochés.">
+      <Section title="Actus" description="La page Actu affiche les sites cochés.">
         <CheckboxPicker
           label="Actus"
           options={NEWS_FEEDS}
           value={newsFeeds}
           onChange={changeNewsFeeds}
         />
-      </SettingsSection>
+      </Section>
 
-      <SettingsSection
+      <Section
         title="IA"
         description="Une seule IA est connectée à la fois : celle dont tu choisis le modèle."
       >
         {AI_CONNECTORS.map((connector) => (
           <AiConnectorCard key={connector.id} connector={connector} />
         ))}
-      </SettingsSection>
+      </Section>
     </Page>
   );
 }

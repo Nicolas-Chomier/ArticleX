@@ -2,11 +2,6 @@
   composes: card from '../../styles/card.module.css';
 }
 
-.card:focus-visible {
-  outline: none;
-  box-shadow: inset 0 0 0 2px var(--accent);
-}
-
 .header {
   composes: header from '../../styles/card.module.css';
 }
@@ -35,4 +30,12 @@
   overflow-wrap: anywhere;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 5;
+}
+
+.footer {
+  composes: footer from '../../styles/card.module.css';
+}
+
+.link {
+  composes: link from '../../styles/card.module.css';
 }

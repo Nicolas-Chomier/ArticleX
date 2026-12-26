@@ -58,4 +58,19 @@ export const migrations: Migration[] = [
       ALTER TABLE favorites ADD COLUMN is_translated INTEGER NOT NULL DEFAULT 0;
     `,
   },
+  {
+    version: 5,
+    name: 'create_news_favorites',
+    // feed : site d'origine en JSON, pour garder le favori si le site est retiré de l'app.
+    sql: `
+      CREATE TABLE news_favorites (
+        url          TEXT PRIMARY KEY NOT NULL,
+        title        TEXT NOT NULL,
+        summary      TEXT NOT NULL,
+        feed         TEXT NOT NULL,
+        published_at TEXT NOT NULL,
+        created_at   TEXT NOT NULL DEFAULT (datetime('now'))
+      );
+    `,
+  },
 ];

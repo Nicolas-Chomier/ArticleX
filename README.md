@@ -56,35 +56,39 @@ macOS demande en plus un fichier `assets/icon.icns`.
 
 ### `src/main/` : process principal (Node.js)
 
-| Fichier                             | Rôle                                               |
-| ----------------------------------- | -------------------------------------------------- |
-| `index.ts`                          | Démarre l'app, la base et la fenêtre               |
-| `window.ts`                         | Crée la fenêtre (transparente, sans cadre)         |
-| `constants.ts`                      | Constantes du process principal                    |
-| `protocol.ts`                       | Sert l'interface via `app://` en production        |
-| `security.ts`                       | Permissions refusées, liens externes autorisés     |
-| `ipc/secure.ts`                     | Vérifie que chaque message IPC vient de l'app      |
-| `ipc/index.ts`                      | Enregistre tous les handlers IPC                   |
-| `ipc/window.ipc.ts`                 | Réduire / agrandir / fermer la fenêtre             |
-| `ipc/articles.ipc.ts`               | Expose la liste des articles arXiv                 |
-| `ipc/news.ipc.ts`                   | Expose la liste des actus                          |
-| `ipc/ai.ipc.ts`                     | Expose l'état des connecteurs IA et leur modèle    |
-| `ipc/favorites.ipc.ts`              | Expose la liste, l'ajout et le retrait des favoris |
-| `services/articles.service.ts`      | Valide la demande et renvoie les articles          |
-| `services/favorites.service.ts`     | Valide les favoris avant d'écrire en base          |
-| `services/arxiv.ts`                 | Appelle l'API arXiv et convertit le XML            |
-| `services/news.service.ts`          | Regroupe et trie les actus des flux RSS            |
-| `services/rss.ts`                   | Convertit un flux RSS en actus                     |
-| `services/ai.service.ts`            | Valide la demande et choisit le connecteur IA      |
-| `services/ai/ollama.ts`             | Appelle l'API locale d'Ollama                      |
-| `services/ai/claudeCode.ts`         | Lance Claude Code en ligne de commande             |
-| `services/ai/connectors.ts`         | Regroupe les connecteurs IA                        |
-| `services/ai/types.ts`              | Contrat commun aux connecteurs IA                  |
-| `db/client.ts`                      | Ouvre et ferme la base SQLite                      |
-| `db/migrations.ts`                  | Liste des changements du schéma SQL                |
-| `db/migrate.ts`                     | Applique les migrations manquantes au démarrage    |
-| `db/repositories/favorites.repo.ts` | Requêtes SQL de la table `favorites`               |
-| `db/repositories/settings.repo.ts`  | Requêtes SQL de la table `settings`                |
+| Fichier                                 | Rôle                                                       |
+| --------------------------------------- | ---------------------------------------------------------- |
+| `index.ts`                              | Démarre l'app, la base et la fenêtre                       |
+| `window.ts`                             | Crée la fenêtre (transparente, sans cadre)                 |
+| `constants.ts`                          | Constantes du process principal                            |
+| `protocol.ts`                           | Sert l'interface via `app://` en production                |
+| `security.ts`                           | Permissions refusées, liens externes autorisés             |
+| `ipc/secure.ts`                         | Vérifie que chaque message IPC vient de l'app              |
+| `ipc/index.ts`                          | Enregistre tous les handlers IPC                           |
+| `ipc/window.ipc.ts`                     | Réduire / agrandir / fermer la fenêtre                     |
+| `ipc/articles.ipc.ts`                   | Expose la liste des articles arXiv                         |
+| `ipc/news.ipc.ts`                       | Expose la liste des actus                                  |
+| `ipc/ai.ipc.ts`                         | Expose l'état des connecteurs IA et leur modèle            |
+| `ipc/favorites.ipc.ts`                  | Expose la liste, l'ajout et le retrait des favoris         |
+| `services/articles.service.ts`          | Valide la demande et renvoie les articles                  |
+| `ipc/newsFavorites.ipc.ts`              | Expose la liste, l'ajout et le retrait des actus en favori |
+| `services/newsFavorites.service.ts`     | Valide les actus en favori avant d'écrire en base          |
+| `services/validation.ts`                | Vérifications communes des données reçues                  |
+| `services/favorites.service.ts`         | Valide les favoris avant d'écrire en base                  |
+| `services/arxiv.ts`                     | Appelle l'API arXiv et convertit le XML                    |
+| `services/news.service.ts`              | Regroupe et trie les actus des flux RSS                    |
+| `services/rss.ts`                       | Convertit un flux RSS en actus                             |
+| `services/ai.service.ts`                | Valide la demande et choisit le connecteur IA              |
+| `services/ai/ollama.ts`                 | Appelle l'API locale d'Ollama                              |
+| `services/ai/claudeCode.ts`             | Lance Claude Code en ligne de commande                     |
+| `services/ai/connectors.ts`             | Regroupe les connecteurs IA                                |
+| `services/ai/types.ts`                  | Contrat commun aux connecteurs IA                          |
+| `db/client.ts`                          | Ouvre et ferme la base SQLite                              |
+| `db/migrations.ts`                      | Liste des changements du schéma SQL                        |
+| `db/migrate.ts`                         | Applique les migrations manquantes au démarrage            |
+| `db/repositories/favorites.repo.ts`     | Requêtes SQL de la table `favorites`                       |
+| `db/repositories/newsFavorites.repo.ts` | Requêtes SQL de la table `news_favorites`                  |
+| `db/repositories/settings.repo.ts`      | Requêtes SQL de la table `settings`                        |
 
 ### `src/preload/` : pont sécurisé
 
@@ -112,7 +116,7 @@ macOS demande en plus un fichier `assets/icon.icns`.
 | `router.tsx`                    | Déclaration des routes (hash router)                                          |
 | `layouts/RootLayout/`           | Cadre de l'app : barre de titre, menu, page                                   |
 | `pages/Home/`                   | Page d'accueil : articles récents                                             |
-| `pages/Favorites/`              | Articles favoris                                                              |
+| `pages/Favorites/`              | Articles et actus favoris                                                     |
 | `pages/Actu/`                   | Actualités des flux RSS                                                       |
 | `pages/Settings/`               | Page paramètres : période, catégories, mots-clés, rafraîchissement, actus, IA |
 | `pages/NotFound/`               | Page 404                                                                      |
@@ -124,10 +128,11 @@ macOS demande en plus un fichier `assets/icon.icns`.
 | `components/Message/`           | Message centré : vide, chargement ou erreur                                   |
 | `components/CardGrid/`          | Grille de cartes (articles et actus)                                          |
 | `components/ArticleGrid/`       | Grille d'articles                                                             |
+| `components/NewsGrid/`          | Grille d'actus                                                                |
 | `components/ArticleCard/`       | Carte d'un article                                                            |
 | `components/NewsCard/`          | Carte d'une actu                                                              |
 | `components/AiConnectorCard/`   | Fiche d'un connecteur IA                                                      |
-| `components/SettingsSection/`   | Section de la page Paramètres                                                 |
+| `components/Section/`           | Section d'une page : titre et contenu                                         |
 | `components/SettingsLink/`      | Lien vers les paramètres                                                      |
 | `components/FavoriteButton/`    | Étoile ou poubelle d'une carte                                                |
 | `components/TranslateButton/`   | Traduit un favori en français                                                 |
@@ -137,6 +142,7 @@ macOS demande en plus un fichier `assets/icon.icns`.
 | `hooks/useArticles.ts`          | Articles arXiv récents, page par page                                         |
 | `hooks/useNews.ts`              | Actus des flux RSS                                                            |
 | `hooks/useFavorites.ts`         | Lit / ajoute / retire les favoris en base                                     |
+| `hooks/useNewsFavorites.ts`     | Lit / ajoute / retire les actus en favori                                     |
 | `hooks/useAiConnector.ts`       | État d'un connecteur IA et choix du modèle                                    |
 | `hooks/useTranslateFavorite.ts` | Traduit un favori et recharge la liste                                        |
 | `hooks/useSetting.ts`           | Réglage mémorisé, base des hooks de choix                                     |
