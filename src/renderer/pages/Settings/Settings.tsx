@@ -1,5 +1,6 @@
 import { AI_CONNECTORS } from '../../../shared/ai';
 import { KEYWORDS } from '../../../shared/keywords';
+import { NEWS_FEEDS } from '../../../shared/news';
 import { AiConnectorCard } from '../../components/AiConnectorCard/AiConnectorCard';
 import { Button } from '../../components/Button/Button';
 import { CheckboxPicker } from '../../components/CheckboxPicker/CheckboxPicker';
@@ -8,6 +9,7 @@ import { PeriodSlider } from '../../components/PeriodSlider/PeriodSlider';
 import { SettingsSection } from '../../components/SettingsSection/SettingsSection';
 import { useCategories } from '../../hooks/useCategories';
 import { useKeywords } from '../../hooks/useKeywords';
+import { useNewsFeeds } from '../../hooks/useNewsFeeds';
 import { usePeriod } from '../../hooks/usePeriod';
 import { useRefreshArticles } from '../../hooks/useRefreshArticles';
 import { CATEGORY_OPTIONS } from '../../lib/constants/filters';
@@ -17,6 +19,7 @@ export function Settings() {
   const { categories, changeCategories } = useCategories();
   const { keywords, changeKeywords } = useKeywords();
   const { periodDays, changePeriod } = usePeriod();
+  const { newsFeeds, changeNewsFeeds } = useNewsFeeds();
   const refresh = useRefreshArticles({ categories, keywords, periodDays });
 
   return (
@@ -69,6 +72,15 @@ export function Settings() {
             {refresh.isError && 'Échec : vérifie ta connexion puis réessaie.'}
           </p>
         </div>
+      </SettingsSection>
+
+      <SettingsSection title="Actus" description="La page Actu affiche les sites cochés.">
+        <CheckboxPicker
+          label="Actus"
+          options={NEWS_FEEDS}
+          value={newsFeeds}
+          onChange={changeNewsFeeds}
+        />
       </SettingsSection>
 
       <SettingsSection

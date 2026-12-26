@@ -1,5 +1,6 @@
 import type { AiConnectorId, AiConnectorState } from './ai';
-import type { Article, ArticleFilters, ArticlesPage } from './types';
+import type { NewsFeedId } from './news';
+import type { Article, ArticleFilters, ArticlesPage, NewsItem } from './types';
 
 /**
  * Noms des canaux IPC : source unique, utilisée par le main et le preload.
@@ -14,6 +15,9 @@ export const IPC = {
   },
   articles: {
     list: 'articles:list',
+  },
+  news: {
+    list: 'news:list',
   },
   favorites: {
     list: 'favorites:list',
@@ -42,6 +46,10 @@ export interface Api {
   articles: {
     /** Articles arXiv récents correspondant aux filtres. `page` commence à 0. */
     list(filters: ArticleFilters, page: number): Promise<ArticlesPage>;
+  };
+  news: {
+    /** Actus des sites choisis, de la plus récente à la plus ancienne. */
+    list(feedIds: NewsFeedId[]): Promise<NewsItem[]>;
   };
   favorites: {
     /** Tous les favoris, du dernier ajouté au plus ancien. */

@@ -4,4 +4,5 @@ export const STORAGE_KEYS = {
   categories: 'categories',
   keywords: 'keywords',
   period: 'period',
+  newsFeeds: 'news-feeds',
 } as const;

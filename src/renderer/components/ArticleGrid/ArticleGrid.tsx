@@ -2,7 +2,7 @@ import type { CategoryId } from '../../../shared/categories';
 import type { Article } from '../../../shared/types';
 import { useFavorites } from '../../hooks/useFavorites';
 import { ArticleCard } from '../ArticleCard/ArticleCard';
-import styles from './ArticleGrid.module.css';
+import { CardGrid } from '../CardGrid/CardGrid';
 
 interface ArticleGridProps {
   articles: Article[];
@@ -17,7 +17,7 @@ export function ArticleGrid({ articles, selectedCategories, isRemovable }: Artic
   const { isFavorite, toggleFavorite } = useFavorites();
 
   return (
-    <div className={styles.grid}>
+    <CardGrid>
       {articles.map((article) => (
         <ArticleCard
           key={article.id}
@@ -28,6 +28,6 @@ export function ArticleGrid({ articles, selectedCategories, isRemovable }: Artic
           isRemovable={isRemovable}
         />
       ))}
-    </div>
+    </CardGrid>
   );
 }

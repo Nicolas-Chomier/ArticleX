@@ -1,8 +1,8 @@
-import { Link } from 'react-router';
 import { ArticleGrid } from '../../components/ArticleGrid/ArticleGrid';
 import { Button } from '../../components/Button/Button';
 import { Message } from '../../components/Message/Message';
 import { Page } from '../../components/Page/Page';
+import { SettingsLink } from '../../components/SettingsLink/SettingsLink';
 import { useArticles } from '../../hooks/useArticles';
 import { useCategories } from '../../hooks/useCategories';
 import { useKeywords } from '../../hooks/useKeywords';
@@ -23,10 +23,7 @@ export function Home() {
     <Page title="Articles récents" subtitle={summary}>
       {categories.length === 0 && (
         <Message>
-          Aucune catégorie choisie.
-          <Link className={styles.link} to="/settings">
-            Choisir dans les paramètres
-          </Link>
+          Aucune catégorie choisie. <SettingsLink />
         </Message>
       )}
 

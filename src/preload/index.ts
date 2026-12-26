@@ -20,6 +20,9 @@ const api: Api = {
   articles: {
     list: (filters, page) => ipcRenderer.invoke(IPC.articles.list, filters, page),
   },
+  news: {
+    list: (feedIds) => ipcRenderer.invoke(IPC.news.list, feedIds),
+  },
   favorites: {
     list: () => ipcRenderer.invoke(IPC.favorites.list),
     add: (article) => ipcRenderer.invoke(IPC.favorites.add, article),

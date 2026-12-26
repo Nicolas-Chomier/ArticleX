@@ -67,11 +67,14 @@ macOS demande en plus un fichier `assets/icon.icns`.
 | `ipc/index.ts`                      | Enregistre tous les handlers IPC                   |
 | `ipc/window.ipc.ts`                 | Réduire / agrandir / fermer la fenêtre             |
 | `ipc/articles.ipc.ts`               | Expose la liste des articles arXiv                 |
+| `ipc/news.ipc.ts`                   | Expose la liste des actus                          |
 | `ipc/ai.ipc.ts`                     | Expose l'état des connecteurs IA et leur modèle    |
 | `ipc/favorites.ipc.ts`              | Expose la liste, l'ajout et le retrait des favoris |
 | `services/articles.service.ts`      | Valide la demande et renvoie les articles          |
 | `services/favorites.service.ts`     | Valide les favoris avant d'écrire en base          |
 | `services/arxiv.ts`                 | Appelle l'API arXiv et convertit le XML            |
+| `services/news.service.ts`          | Regroupe et trie les actus des flux RSS            |
+| `services/rss.ts`                   | Convertit un flux RSS en actus                     |
 | `services/ai.service.ts`            | Valide la demande et choisit le connecteur IA      |
 | `services/ai/ollama.ts`             | Appelle l'API locale d'Ollama                      |
 | `services/ai/claudeCode.ts`         | Lance Claude Code en ligne de commande             |
@@ -98,63 +101,73 @@ macOS demande en plus un fichier `assets/icon.icns`.
 | `categories.ts` | Catégories arXiv proposées                  |
 | `ai.ts`         | Connecteurs IA proposés                     |
 | `keywords.ts`   | Mots-clés proposés                          |
+| `news.ts`       | Sites d'actualité proposés                  |
 | `period.ts`     | Limites et valeur par défaut de la période  |
 
 ### `src/renderer/` : interface React
 
-| Fichier                         | Rôle                                                                   |
-| ------------------------------- | ---------------------------------------------------------------------- |
-| `main.tsx`                      | Point d'entrée React (Query + Router)                                  |
-| `router.tsx`                    | Déclaration des routes (hash router)                                   |
-| `layouts/RootLayout/`           | Cadre de l'app : barre de titre, menu, page                            |
-| `pages/Home/`                   | Page d'accueil : articles récents                                      |
-| `pages/Favorites/`              | Articles favoris                                                       |
-| `pages/Settings/`               | Page paramètres : période, catégories, mots-clés, rafraîchissement, IA |
-| `pages/NotFound/`               | Page 404                                                               |
-| `pages/Error/`                  | Page affichée en cas d'erreur                                          |
-| `components/TitleBar/`          | Barre de titre custom (déplacement + boutons)                          |
-| `components/Button/`            | Bouton réutilisable                                                    |
-| `components/ThemeToggle/`       | Bouton soleil / lune (mode nuit)                                       |
-| `components/Page/`              | Mise en page commune : titre et contenu                                |
-| `components/Message/`           | Message centré : vide, chargement ou erreur                            |
-| `components/ArticleGrid/`       | Grille d'articles                                                      |
-| `components/ArticleCard/`       | Carte d'un article                                                     |
-| `components/AiConnectorCard/`   | Fiche d'un connecteur IA                                               |
-| `components/SettingsSection/`   | Section de la page Paramètres                                          |
-| `components/FavoriteButton/`    | Étoile ou poubelle d'une carte                                         |
-| `components/TranslateButton/`   | Traduit un favori en français                                          |
-| `components/CheckboxPicker/`    | Liste de cases à cocher (Base UI)                                      |
-| `components/SelectMenu/`        | Liste déroulante (Base UI)                                             |
-| `components/PeriodSlider/`      | Curseur de la période (Base UI)                                        |
-| `hooks/useArticles.ts`          | Articles arXiv récents, page par page                                  |
-| `hooks/useFavorites.ts`         | Lit / ajoute / retire les favoris en base                              |
-| `hooks/useAiConnector.ts`       | État d'un connecteur IA et choix du modèle                             |
-| `hooks/useTranslateFavorite.ts` | Traduit un favori et recharge la liste                                 |
-| `hooks/useSetting.ts`           | Réglage mémorisé, base des quatre hooks suivants                       |
-| `hooks/useCategories.ts`        | Catégories choisies                                                    |
-| `hooks/useKeywords.ts`          | Mots-clés choisis                                                      |
-| `hooks/usePeriod.ts`            | Période choisie                                                        |
-| `hooks/useTheme.ts`             | Mode nuit                                                              |
-| `hooks/useRefreshArticles.ts`   | Rappelle arXiv sans attendre le cache                                  |
-| `lib/queryClient.ts`            | Configuration de TanStack Query                                        |
-| `lib/functions/theme.ts`        | Mode nuit : lit, applique et mémorise le thème                         |
-| `lib/functions/ai.ts`           | Texte de l'état d'un connecteur IA                                     |
-| `lib/functions/errors.ts`       | Message lisible d'une erreur IPC                                       |
-| `lib/functions/categories.ts`   | Lit et mémorise les catégories choisies                                |
-| `lib/functions/keywords.ts`     | Lit et mémorise les mots-clés choisis                                  |
-| `lib/functions/period.ts`       | Lit et mémorise la période choisie                                     |
-| `lib/functions/storage.ts`      | Lecture et écriture de listes dans le localStorage                     |
-| `lib/functions/articles.ts`     | Pagination des articles                                                |
-| `lib/functions/format.ts`       | Mise en forme des dates, des auteurs et de la période                  |
-| `lib/constants/articles.ts`     | Auteurs affichés, durée et clé du cache                                |
-| `lib/constants/filters.ts`      | Catégories et mots-clés par défaut                                     |
-| `lib/constants/ai.ts`           | Logos des IA et clé du cache                                           |
-| `lib/constants/icons.ts`        | Icônes partagées                                                       |
-| `lib/constants/navigation.ts`   | Liens du menu                                                          |
-| `lib/constants/storage.ts`      | Clés du localStorage                                                   |
-| `styles/variables.css`          | Couleurs, rayons, thème clair/sombre                                   |
-| `styles/global.css`             | Styles de base                                                         |
-| `types/global.d.ts`             | Typage de `window.api`                                                 |
+| Fichier                         | Rôle                                                                          |
+| ------------------------------- | ----------------------------------------------------------------------------- |
+| `main.tsx`                      | Point d'entrée React (Query + Router)                                         |
+| `router.tsx`                    | Déclaration des routes (hash router)                                          |
+| `layouts/RootLayout/`           | Cadre de l'app : barre de titre, menu, page                                   |
+| `pages/Home/`                   | Page d'accueil : articles récents                                             |
+| `pages/Favorites/`              | Articles favoris                                                              |
+| `pages/Actu/`                   | Actualités des flux RSS                                                       |
+| `pages/Settings/`               | Page paramètres : période, catégories, mots-clés, rafraîchissement, actus, IA |
+| `pages/NotFound/`               | Page 404                                                                      |
+| `pages/Error/`                  | Page affichée en cas d'erreur                                                 |
+| `components/TitleBar/`          | Barre de titre custom (déplacement + boutons)                                 |
+| `components/Button/`            | Bouton réutilisable                                                           |
+| `components/ThemeToggle/`       | Bouton soleil / lune (mode nuit)                                              |
+| `components/Page/`              | Mise en page commune : titre et contenu                                       |
+| `components/Message/`           | Message centré : vide, chargement ou erreur                                   |
+| `components/CardGrid/`          | Grille de cartes (articles et actus)                                          |
+| `components/ArticleGrid/`       | Grille d'articles                                                             |
+| `components/ArticleCard/`       | Carte d'un article                                                            |
+| `components/NewsCard/`          | Carte d'une actu                                                              |
+| `components/AiConnectorCard/`   | Fiche d'un connecteur IA                                                      |
+| `components/SettingsSection/`   | Section de la page Paramètres                                                 |
+| `components/SettingsLink/`      | Lien vers les paramètres                                                      |
+| `components/FavoriteButton/`    | Étoile ou poubelle d'une carte                                                |
+| `components/TranslateButton/`   | Traduit un favori en français                                                 |
+| `components/CheckboxPicker/`    | Liste de cases à cocher (Base UI)                                             |
+| `components/SelectMenu/`        | Liste déroulante (Base UI)                                                    |
+| `components/PeriodSlider/`      | Curseur de la période (Base UI)                                               |
+| `hooks/useArticles.ts`          | Articles arXiv récents, page par page                                         |
+| `hooks/useNews.ts`              | Actus des flux RSS                                                            |
+| `hooks/useFavorites.ts`         | Lit / ajoute / retire les favoris en base                                     |
+| `hooks/useAiConnector.ts`       | État d'un connecteur IA et choix du modèle                                    |
+| `hooks/useTranslateFavorite.ts` | Traduit un favori et recharge la liste                                        |
+| `hooks/useSetting.ts`           | Réglage mémorisé, base des hooks de choix                                     |
+| `hooks/useCategories.ts`        | Catégories choisies                                                           |
+| `hooks/useKeywords.ts`          | Mots-clés choisis                                                             |
+| `hooks/useNewsFeeds.ts`         | Sites d'actualité choisis                                                     |
+| `hooks/usePeriod.ts`            | Période choisie                                                               |
+| `hooks/useTheme.ts`             | Mode nuit                                                                     |
+| `hooks/useRefreshArticles.ts`   | Rappelle arXiv sans attendre le cache                                         |
+| `lib/queryClient.ts`            | Configuration de TanStack Query                                               |
+| `lib/functions/theme.ts`        | Mode nuit : lit, applique et mémorise le thème                                |
+| `lib/functions/ai.ts`           | Texte de l'état d'un connecteur IA                                            |
+| `lib/functions/errors.ts`       | Message lisible d'une erreur IPC                                              |
+| `lib/functions/categories.ts`   | Lit et mémorise les catégories choisies                                       |
+| `lib/functions/keywords.ts`     | Lit et mémorise les mots-clés choisis                                         |
+| `lib/functions/news.ts`         | Lit et mémorise les sites d'actualité choisis                                 |
+| `lib/functions/period.ts`       | Lit et mémorise la période choisie                                            |
+| `lib/functions/storage.ts`      | Lecture et écriture de listes dans le localStorage                            |
+| `lib/functions/articles.ts`     | Pagination des articles                                                       |
+| `lib/functions/format.ts`       | Mise en forme des dates, des auteurs et de la période                         |
+| `lib/constants/articles.ts`     | Auteurs affichés, durée et clé du cache                                       |
+| `lib/constants/news.ts`         | Sites par défaut, durée et clé du cache                                       |
+| `lib/constants/filters.ts`      | Catégories et mots-clés par défaut                                            |
+| `lib/constants/ai.ts`           | Logos des IA et clé du cache                                                  |
+| `lib/constants/icons.ts`        | Icônes partagées                                                              |
+| `lib/constants/navigation.ts`   | Liens du menu                                                                 |
+| `lib/constants/storage.ts`      | Clés du localStorage                                                          |
+| `styles/variables.css`          | Couleurs, rayons, thème clair/sombre                                          |
+| `styles/card.module.css`        | Style commun des cartes                                                       |
+| `styles/global.css`             | Styles de base                                                                |
+| `types/global.d.ts`             | Typage de `window.api` et des variables CSS                                   |
 
 Chaque composant ou page a son `*.module.css` (CSS Modules).
 Une seule classe par élément, qui l'identifie ; les états et variantes sont gérés dans le CSS.
@@ -168,6 +181,7 @@ hook → window.api → IPC → service → repository → SQLite
 ## Sécurité
 
 - Domaines appelables en HTTP : `API_ORIGINS` dans `vite.renderer.config.mts`.
+- Sites de la page Actu : `NEWS_FEEDS` dans `src/shared/news.ts` (leurs liens sont autorisés automatiquement).
 - Domaines ouvrables dans le navigateur : `ALLOWED_EXTERNAL_ORIGINS` dans `src/main/constants.ts`.
 - Nouveaux handlers IPC : utiliser `secureHandle` / `secureOn` (`src/main/ipc/secure.ts`), jamais `ipcMain` directement.
 

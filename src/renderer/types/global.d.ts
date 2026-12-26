@@ -7,4 +7,9 @@ declare global {
   }
 }
 
-export {};
+declare module 'react' {
+  interface CSSProperties {
+    /** Couleur d'un site d'actualité (cf. NewsCard). */
+    '--feed-color'?: string;
+  }
+}

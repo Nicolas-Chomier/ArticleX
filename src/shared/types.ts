@@ -1,6 +1,7 @@
 /** Types métier partagés entre main, preload et renderer. */
 import type { CategoryId } from './categories';
 import type { KeywordId } from './keywords';
+import type { NewsFeed } from './news';
 
 export interface Article {
   /** Identifiant arXiv avec sa version, ex. `2612.39769v1`. */
@@ -30,4 +31,16 @@ export interface ArticlesPage {
   articles: Article[];
   /** Nombre total de résultats, toutes pages confondues. */
   total: number;
+}
+
+/** Actu d'un flux RSS. */
+export interface NewsItem {
+  title: string;
+  /** Texte sans HTML, vide si le site n'en donne pas. */
+  summary: string;
+  /** Site d'où vient l'actu. */
+  feed: NewsFeed;
+  url: string;
+  /** Date ISO en UTC. */
+  publishedAt: string;
 }

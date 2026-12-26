@@ -1,8 +1,36 @@
+import { NEWS_FEEDS } from '../shared/news';
+
+/** Délai maximal pour télécharger un flux RSS, par site. */
+export const NEWS_TIMEOUT_MS = 15_000;
+
+/** Entités HTML courantes dans les flux RSS (les codes numériques sont décodés à part). */
+export const HTML_ENTITIES = new Map([
+  ['amp', '&'],
+  ['lt', '<'],
+  ['gt', '>'],
+  ['quot', '"'],
+  ['apos', "'"],
+  ['nbsp', ' '],
+  ['hellip', '…'],
+  ['laquo', '«'],
+  ['raquo', '»'],
+  ['lsquo', '‘'],
+  ['rsquo', '’'],
+  ['ldquo', '“'],
+  ['rdquo', '”'],
+  ['ndash', '–'],
+  ['mdash', '—'],
+  ['euro', '€'],
+]);
+
 /**
  * Domaines que l'app a le droit d'ouvrir dans le navigateur (liens target="_blank", window.open).
  * Ex. : ['https://github.com']
  */
-export const ALLOWED_EXTERNAL_ORIGINS: string[] = ['https://arxiv.org'];
+export const ALLOWED_EXTERNAL_ORIGINS: string[] = [
+  'https://arxiv.org',
+  ...NEWS_FEEDS.map(({ url }) => new URL(url).origin),
+];
 
 /** API arXiv : https://info.arxiv.org/help/api/user-manual.html */
 export const ARXIV = {
