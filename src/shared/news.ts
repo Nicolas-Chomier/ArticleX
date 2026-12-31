@@ -33,6 +33,41 @@ export const NEWS_FEEDS = [
     isAboutAi: false,
   },
   { id: 'next', label: 'Next', url: 'https://next.ink/feed/', color: '#eab308', isAboutAi: false },
+  {
+    id: 'developpez',
+    label: 'Developpez.com (IA)',
+    url: 'https://intelligence-artificielle.developpez.com/index/rss',
+    color: '#06b6d4',
+    isAboutAi: true,
+  },
+  {
+    id: 'bdm',
+    label: 'BDM',
+    url: 'https://www.blogdumoderateur.com/feed/',
+    color: '#f97316',
+    isAboutAi: false,
+  },
+  {
+    id: 'ars-technica',
+    label: 'Ars Technica (IA)',
+    url: 'https://arstechnica.com/ai/feed/',
+    color: '#84cc16',
+    isAboutAi: true,
+  },
+  {
+    id: 'openai',
+    label: 'OpenAI',
+    url: 'https://openai.com/news/rss.xml',
+    color: '#94a3b8',
+    isAboutAi: true,
+  },
+  {
+    id: 'deepmind',
+    label: 'Google DeepMind',
+    url: 'https://deepmind.google/blog/rss.xml',
+    color: '#ec4899',
+    isAboutAi: true,
+  },
 ] as const;
 
 export type NewsFeed = (typeof NEWS_FEEDS)[number];

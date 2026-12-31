@@ -38,7 +38,7 @@ export function Settings() {
 
       <Section
         title="Filtre des actus"
-        description="Garde les actus qui parlent d'IA. Le Monde (IA) et ActuIA sont toujours affichés en entier."
+        description="Garde les actus qui parlent d'IA. Les sites consacrés à l'IA sont toujours affichés en entier."
       >
         <CheckboxPicker
           label="Filtre des actus"

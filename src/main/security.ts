@@ -1,5 +1,9 @@
 import { session, shell, type WebFrameMain } from 'electron';
-import { ALLOWED_EXTERNAL_ORIGINS, ALLOWED_PERMISSIONS } from './constants';
+import {
+  ALLOWED_EXTERNAL_DOMAINS,
+  ALLOWED_EXTERNAL_ORIGINS,
+  ALLOWED_PERMISSIONS,
+} from './constants';
 import { APP_HOST, APP_SCHEME } from './protocol';
 
 /** Vrai si la frame est l'UI de l'app (serveur Vite en dev, app:// en prod). */
@@ -16,13 +20,19 @@ export function isTrustedFrame(frame: WebFrameMain | null | undefined): boolean 
   }
 }
 
+/** Vrai si l'URL est en https et vient d'un site autorisé. */
+function isAllowedUrl({ protocol, origin, hostname }: URL): boolean {
+  return (
+    protocol === 'https:' &&
+    (ALLOWED_EXTERNAL_ORIGINS.includes(origin) ||
+      ALLOWED_EXTERNAL_DOMAINS.some((domain) => hostname.endsWith(`.${domain}`)))
+  );
+}
+
 /** Ouvre une URL dans le navigateur seulement si elle est en https et autorisée. */
 export function openExternalSafely(url: string): void {
   try {
-    const { protocol, origin } = new URL(url);
-    if (protocol === 'https:' && ALLOWED_EXTERNAL_ORIGINS.includes(origin)) {
-      void shell.openExternal(url);
-    }
+    if (isAllowedUrl(new URL(url))) void shell.openExternal(url);
   } catch {
     // URL invalide : ignorée.
   }

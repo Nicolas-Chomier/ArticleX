@@ -1,12 +1,16 @@
 import { isNewsFeedId, NEWS_FEEDS, type NewsFeed, type NewsFeedId } from '../../shared/news';
 import type { NewsItem } from '../../shared/types';
-import { NEWS_TIMEOUT_MS } from '../constants';
+import { MAX_NEWS_PER_FEED, NEWS_TIMEOUT_MS } from '../constants';
 import { parseRss } from './rss';
+
+/** De la plus récente à la plus ancienne. Dates ISO en UTC : l'ordre alphabétique suffit. */
+const sortByDate = (news: NewsItem[]) =>
+  news.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 
 async function fetchFeed(feed: NewsFeed): Promise<NewsItem[]> {
   const response = await fetch(feed.url, { signal: AbortSignal.timeout(NEWS_TIMEOUT_MS) });
   if (!response.ok) throw new Error(`${feed.label} a répondu avec une erreur ${response.status}.`);
-  return parseRss(await response.text(), feed);
+  return sortByDate(parseRss(await response.text(), feed)).slice(0, MAX_NEWS_PER_FEED);
 }
 
 export const newsService = {
@@ -24,7 +28,6 @@ export const newsService = {
 
     const items = results.flatMap((result) => (result.status === 'fulfilled' ? result.value : []));
     const unique = new Map(items.map((item) => [item.url, item]));
-    // Dates ISO en UTC : l'ordre alphabétique est l'ordre chronologique.
-    return [...unique.values()].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+    return sortByDate([...unique.values()]);
   },
 };

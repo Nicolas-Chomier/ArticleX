@@ -1,6 +1,6 @@
-import { session } from 'electron';
-import { describe, expect, it, vi } from 'vitest';
-import { applySessionSecurity } from './security';
+import { session, shell } from 'electron';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { applySessionSecurity, openExternalSafely } from './security';
 
 vi.mock('electron', () => ({
   net: {},
@@ -8,8 +8,33 @@ vi.mock('electron', () => ({
   session: {
     defaultSession: { setPermissionRequestHandler: vi.fn(), setPermissionCheckHandler: vi.fn() },
   },
-  shell: {},
+  shell: { openExternal: vi.fn() },
 }));
+
+beforeEach(() => vi.mocked(shell.openExternal).mockReset());
+
+describe('openExternalSafely', () => {
+  it.each([
+    'https://arxiv.org/abs/2512.00001',
+    'https://openai.com/index/actu',
+    'https://intelligence-artificielle.developpez.com/actu/1',
+    'https://securite.developpez.com/actu/2',
+  ])('ouvre : %s', (url) => {
+    openExternalSafely(url);
+    expect(shell.openExternal).toHaveBeenCalledWith(url);
+  });
+
+  it.each([
+    'http://securite.developpez.com/actu/2',
+    'https://faux-developpez.com',
+    'https://developpez.com.site.test',
+    'https://site.test',
+    'pas une url',
+  ])('refuse : %s', (url) => {
+    openExternalSafely(url);
+    expect(shell.openExternal).not.toHaveBeenCalled();
+  });
+});
 
 describe('applySessionSecurity', () => {
   it.each([

@@ -3,6 +3,9 @@ import { NEWS_FEEDS } from '../shared/news';
 /** Délai maximal pour télécharger un flux RSS, par site. */
 export const NEWS_TIMEOUT_MS = 15_000;
 
+/** Nombre d'actus gardées par site, les plus récentes : le flux d'OpenAI en contient plus de 1 000. */
+export const MAX_NEWS_PER_FEED = 50;
+
 /** Entités HTML courantes dans les flux RSS (les codes numériques sont décodés à part). */
 export const HTML_ENTITIES = new Map([
   ['amp', '&'],
@@ -31,6 +34,9 @@ export const ALLOWED_EXTERNAL_ORIGINS: string[] = [
   'https://arxiv.org',
   ...NEWS_FEEDS.map(({ url }) => new URL(url).origin),
 ];
+
+/** Sites dont tous les sous-domaines sont autorisés : Developpez range ses articles par rubrique. */
+export const ALLOWED_EXTERNAL_DOMAINS = ['developpez.com'];
 
 /** Permissions accordées à la page. Copier un texte seulement : lire le presse-papiers reste refusé. */
 export const ALLOWED_PERMISSIONS = ['clipboard-sanitized-write'];

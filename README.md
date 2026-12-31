@@ -44,7 +44,7 @@ npm.cmd run package
 
 ### Accueil
 
-Les actualités de Le Monde, ActuIA, Korben, Numerama et Next.
+Les actualités de Le Monde, ActuIA, Korben, Numerama, Next, Developpez.com et BDM, et en anglais celles d'Ars Technica, OpenAI et Google DeepMind.
 
 - **Lire** ouvre l'article dans le navigateur. L'actu est ensuite grisée.
 - **L'étoile** ajoute l'actu aux favoris.

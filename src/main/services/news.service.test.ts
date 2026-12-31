@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { NEWS_FEEDS, type NewsFeedId } from '../../shared/news';
-import { ALLOWED_EXTERNAL_ORIGINS } from '../constants';
+import { ALLOWED_EXTERNAL_ORIGINS, MAX_NEWS_PER_FEED } from '../constants';
 import { newsService } from './news.service';
 
 const rss = (items: string) => `<?xml version="1.0"?><rss><channel>${items}</channel></rss>`;
@@ -87,6 +87,15 @@ describe('newsService', () => {
       'Actu recente',
       'Actu ancienne',
     ]);
+  });
+
+  it('garde seulement les plus récentes de chaque site', async () => {
+    const old = Array.from({ length: MAX_NEWS_PER_FEED }, (_, index) => item(`${index}`, DATE));
+    mockFirstFeed(rss(old.join('') + item('recente', 'Sun, 27 Dec 2026 10:00:00 +0100')));
+
+    const news = await newsService.list(ALL_FEEDS);
+    expect(news).toHaveLength(MAX_NEWS_PER_FEED);
+    expect(news[0].title).toBe('Actu recente');
   });
 
   it('ignore les actus sans lien ou sans date valide', async () => {
