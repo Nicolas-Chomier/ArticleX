@@ -5,6 +5,10 @@
   isolation: isolate; /* le z-index de l'en-tête reste interne à la page */
 }
 
+.page[data-full-height] {
+  height: 100%;
+}
+
 /*
  * Reste en haut pendant que le contenu défile dessous.
  * Déborde sur le padding de .content (28px 32px, cf. RootLayout), moins 1px pour laisser voir son contour.

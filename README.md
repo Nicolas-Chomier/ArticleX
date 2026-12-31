@@ -65,12 +65,27 @@ Les actualités et les articles gardés, lisibles même sans connexion.
 - **La poubelle** retire un favori.
 - **Traduire** traduit le titre et le résumé d'un article en français. Il faut d'abord connecter une IA dans les paramètres.
 
+### Mémo
+
+Tes notes, tes prompts et tes résumés, dans un tableau.
+
+- **Nouvelle fiche** ajoute une ligne. Sans titre, la première ligne du contenu est utilisée.
+- **Copier** copie le contenu, **Modifier** ouvre la fiche dans le tableau (Ctrl + Entrée enregistre).
+- **Supprimer** retire la fiche. Tu peux annuler juste après.
+
+### Graphe
+
+Les fiches de Mémo en 3D. L'IA choisit les groupes, les couleurs et les liens.
+
+- **Glisse** pour tourner, utilise **la molette** pour zoomer et **clique** sur un point pour ouvrir la fiche.
+- **Relier avec l'IA** : si la case est cochée, l'IA connectée lit les fiches nouvelles ou modifiées à l'ouverture de la page. Avec Claude Code, leur texte est envoyé à Anthropic. Avec Ollama, tout reste sur le PC.
+
 ### Paramètres
 
 - **Actus** : les sites affichés sur l'accueil.
 - **Filtre des actus** : garde seulement les actualités sur l'IA.
 - **Période, catégories et mots-clés** : les articles scientifiques à afficher.
 - **Articles scientifiques** : recharge les articles sans attendre.
-- **IA** : choisis un modèle d'[Ollama](https://ollama.com) ou de [Claude Code](https://code.claude.com/docs) pour traduire. L'un des deux doit être installé sur le PC.
+- **IA** : choisis un modèle d'[Ollama](https://ollama.com) ou de [Claude Code](https://code.claude.com/docs) pour traduire et relier tes fiches. L'un des deux doit être installé sur le PC.
 
 Le bouton soleil / lune, en haut à droite, change le thème.

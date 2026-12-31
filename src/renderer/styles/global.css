@@ -33,7 +33,8 @@ p {
 }
 
 button,
-input {
+input,
+textarea {
   font: inherit;
   color: inherit;
 }
@@ -45,6 +46,7 @@ a {
 
 /* Champs de saisie et texte sélectionnables malgré user-select: none global. */
 input,
+textarea,
 [data-selectable] {
   user-select: text;
 }

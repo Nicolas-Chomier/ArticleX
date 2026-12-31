@@ -73,4 +73,36 @@ export const migrations: Migration[] = [
       );
     `,
   },
+  {
+    version: 6,
+    name: 'create_notes',
+    // notes : écrites par l'utilisateur. Les autres tables sont le travail de l'IA, recalculable.
+    // note_updated_at : version de la fiche lue par l'IA. note_links : source_id < target_id.
+    sql: `
+      CREATE TABLE notes (
+        id         INTEGER PRIMARY KEY AUTOINCREMENT,
+        title      TEXT NOT NULL,
+        content    TEXT NOT NULL,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+      CREATE TABLE note_groups (
+        id   INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT    NOT NULL UNIQUE,
+        hue  INTEGER NOT NULL
+      );
+      CREATE TABLE note_analyses (
+        note_id         INTEGER PRIMARY KEY REFERENCES notes (id) ON DELETE CASCADE,
+        group_id        INTEGER NOT NULL REFERENCES note_groups (id),
+        note_updated_at TEXT    NOT NULL
+      );
+      CREATE TABLE note_links (
+        source_id INTEGER NOT NULL REFERENCES notes (id) ON DELETE CASCADE,
+        target_id INTEGER NOT NULL REFERENCES notes (id) ON DELETE CASCADE,
+        reason    TEXT    NOT NULL,
+        PRIMARY KEY (source_id, target_id),
+        CHECK (source_id < target_id)
+      );
+    `,
+  },
 ];

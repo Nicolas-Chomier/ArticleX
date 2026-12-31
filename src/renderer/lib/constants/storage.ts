@@ -7,4 +7,5 @@ export const STORAGE_KEYS = {
   newsFeeds: 'news-feeds',
   aiOnly: 'ai-only',
   readNews: 'read-news',
+  aiLinks: 'ai-links',
 } as const;

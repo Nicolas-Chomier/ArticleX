@@ -100,6 +100,20 @@ describe('aiService', () => {
     expect(body.messages[0].content).toContain('Hello');
   });
 
+  it('pose une question en imposant la forme de la réponse', async () => {
+    fetchMock.mockResolvedValue(Response.json({ message: { content: '{}' }, done_reason: 'stop' }));
+    aiService.saveModel('ollama', 'a:4b');
+    const schema = { type: 'object' };
+    expect(await aiService.complete({ system: 'Range', prompt: 'Fiches', schema })).toBe('{}');
+
+    const body = JSON.parse(fetchMock.mock.calls[0]![1]!.body as string);
+    expect(body.format).toEqual(schema);
+    expect(body.messages).toEqual([
+      { role: 'system', content: 'Range' },
+      { role: 'user', content: 'Fiches' },
+    ]);
+  });
+
   it("refuse de traduire si aucun modèle n'est choisi", async () => {
     await expect(aiService.translate('Hello')).rejects.toThrow('Aucune IA connectée');
     expect(fetchMock).not.toHaveBeenCalled();

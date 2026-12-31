@@ -1,5 +1,6 @@
 import type { AiConnectorId, AiConnectorState } from './ai';
 import type { NewsFeedId } from './news';
+import type { Note, NoteGraph, NoteInput } from './notes';
 import type { Article, ArticleFilters, ArticlesPage, NewsItem } from './types';
 
 /**
@@ -29,6 +30,17 @@ export const IPC = {
     list: 'news-favorites:list',
     add: 'news-favorites:add',
     remove: 'news-favorites:remove',
+  },
+  notes: {
+    list: 'notes:list',
+    add: 'notes:add',
+    update: 'notes:update',
+    remove: 'notes:remove',
+    restore: 'notes:restore',
+  },
+  noteGraph: {
+    get: 'note-graph:get',
+    analyze: 'note-graph:analyze',
   },
   ai: {
     getState: 'ai:get-state',
@@ -69,6 +81,21 @@ export interface Api {
     list(): Promise<NewsItem[]>;
     add(item: NewsItem): Promise<void>;
     remove(url: string): Promise<void>;
+  };
+  notes: {
+    /** Toutes les fiches, de la dernière modifiée à la plus ancienne. */
+    list(): Promise<Note[]>;
+    add(input: NoteInput): Promise<void>;
+    update(id: number, input: NoteInput): Promise<void>;
+    remove(id: number): Promise<void>;
+    /** Annule une suppression. */
+    restore(note: Note): Promise<void>;
+  };
+  noteGraph: {
+    /** Les fiches avec les groupes et les liens déjà trouvés par l'IA. */
+    get(): Promise<NoteGraph>;
+    /** Envoie à l'IA connectée le prochain lot de fiches nouvelles ou modifiées. */
+    analyze(): Promise<void>;
   };
   ai: {
     /** Contacte l'IA et renvoie son état, même si elle est injoignable. */

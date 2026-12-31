@@ -34,6 +34,17 @@ const api: Api = {
     add: (item) => ipcRenderer.invoke(IPC.newsFavorites.add, item),
     remove: (url) => ipcRenderer.invoke(IPC.newsFavorites.remove, url),
   },
+  notes: {
+    list: () => ipcRenderer.invoke(IPC.notes.list),
+    add: (input) => ipcRenderer.invoke(IPC.notes.add, input),
+    update: (id, input) => ipcRenderer.invoke(IPC.notes.update, id, input),
+    remove: (id) => ipcRenderer.invoke(IPC.notes.remove, id),
+    restore: (note) => ipcRenderer.invoke(IPC.notes.restore, note),
+  },
+  noteGraph: {
+    get: () => ipcRenderer.invoke(IPC.noteGraph.get),
+    analyze: () => ipcRenderer.invoke(IPC.noteGraph.analyze),
+  },
   ai: {
     getState: (id) => ipcRenderer.invoke(IPC.ai.getState, id),
     saveModel: (id, model) => ipcRenderer.invoke(IPC.ai.saveModel, id, model),

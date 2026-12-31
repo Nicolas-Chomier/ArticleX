@@ -47,6 +47,16 @@ describe('claudeCode', () => {
     expect(stdin.end).toHaveBeenCalledWith('--help Hello');
   });
 
+  it('pose une question avec les consignes séparées du texte', async () => {
+    answerWith({ subtype: 'success', is_error: false, result: '{}' });
+    const request = { system: 'Range', prompt: 'Fiches', schema: {} };
+    expect(await claudeCode.complete('haiku', request)).toBe('{}');
+
+    const args = execFileMock.mock.calls[0]![1] as string[];
+    expect(args[args.indexOf('--system-prompt') + 1]).toBe('Range');
+    expect(stdin.end).toHaveBeenCalledWith('Fiches');
+  });
+
   it.each<[string, object, string]>([
     [
       'erreur',

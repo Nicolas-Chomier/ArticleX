@@ -1,0 +1,29 @@
+.row:hover {
+  background: var(--bg-elevated);
+}
+
+.title {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Deux lignes au plus : « Modifier » montre tout le texte. */
+.content {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.date {
+  color: var(--text-muted);
+}
+
+/* Centre les boutons sur la première ligne de texte. */
+.actions {
+  display: flex;
+  gap: 6px;
+  margin: -6px 0;
+}

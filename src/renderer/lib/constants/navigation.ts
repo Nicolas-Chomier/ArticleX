@@ -18,6 +18,16 @@ export const NAV_LINKS = [
     icon: ICONS.star,
   },
   {
+    to: '/notes',
+    label: 'Mémo',
+    icon: 'M6 3h9l4 4v14H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM15 3v4h4M9 12h6M9 16h6',
+  },
+  {
+    to: '/graph',
+    label: 'Graphe',
+    icon: 'M8.2 7.2l7.6 1.9M7 8.3l3.4 7.3M16.6 11.2l-3.4 4.7M3.5 6.5a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M15.5 9.5a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M9 18a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0',
+  },
+  {
     to: '/settings',
     label: 'Paramètres',
     icon: 'M4 7h10M18 7h2M4 17h2M10 17h10M14 7a2 2 0 1 0 4 0 2 2 0 1 0-4 0M6 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0',

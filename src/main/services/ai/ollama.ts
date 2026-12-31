@@ -26,6 +26,39 @@ Produce only the French translation, without any additional explanations or comm
 
 ${text}`;
 
+interface ChatOptions {
+  messages: { role: 'system' | 'user'; content: string }[];
+  contextLength: number;
+  /** Forme du JSON imposée à la réponse : https://docs.ollama.com/capabilities/structured-outputs */
+  format?: object;
+}
+
+/** Envoie une conversation, et vérifie que la réponse est entière. */
+async function chat(
+  model: string,
+  { messages, contextLength, format }: ChatOptions,
+): Promise<string> {
+  const response = await callOllama('/api/chat', OLLAMA.answerTimeoutMs, {
+    model,
+    messages,
+    format,
+    stream: false,
+    think: false,
+    options: { temperature: 0, num_ctx: contextLength },
+  });
+  if (response.status === 404) throw new Error(`Le modèle ${model} n'est pas installé.`);
+  if (!response.ok) throw new Error(`Ollama a répondu avec une erreur ${response.status}.`);
+
+  const body = (await response.json().catch(() => null)) as {
+    message?: { content?: string };
+    done_reason?: string;
+  } | null;
+  // Une réponse vide ou coupée ne doit pas être enregistrée.
+  const answer = body?.message?.content?.trim();
+  if (!answer || body?.done_reason !== 'stop') throw new Error("Réponse incomplète d'Ollama.");
+  return answer;
+}
+
 /** Ollama, joint par son API locale : https://docs.ollama.com/api */
 export const ollama: AiConnector = {
   async listModels() {
@@ -39,24 +72,21 @@ export const ollama: AiConnector = {
     return body.models.map((model) => model.name);
   },
 
-  async translate(model, text) {
-    const response = await callOllama('/api/chat', OLLAMA.translateTimeoutMs, {
-      model,
+  translate(model, text) {
+    return chat(model, {
       messages: [{ role: 'user', content: buildPrompt(text) }],
-      stream: false,
-      think: false,
-      options: { temperature: 0, num_ctx: OLLAMA.contextLength },
+      contextLength: OLLAMA.translateContextLength,
     });
-    if (response.status === 404) throw new Error(`Le modèle ${model} n'est pas installé.`);
-    if (!response.ok) throw new Error(`Ollama a répondu avec une erreur ${response.status}.`);
+  },
 
-    const body = (await response.json().catch(() => null)) as {
-      message?: { content?: string };
-      done_reason?: string;
-    } | null;
-    const translation = body?.message?.content?.trim();
-    // L'original sera remplacé : une traduction vide ou coupée ne doit pas passer.
-    if (!translation || body?.done_reason !== 'stop') throw new Error('Traduction incomplète.');
-    return translation;
+  complete(model, { system, prompt, schema }) {
+    return chat(model, {
+      messages: [
+        { role: 'system', content: system },
+        { role: 'user', content: prompt },
+      ],
+      contextLength: OLLAMA.completeContextLength,
+      format: schema,
+    });
   },
 };

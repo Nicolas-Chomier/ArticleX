@@ -6,12 +6,22 @@ import {
 } from '../../shared/ai';
 import { settingsRepo } from '../db/repositories/settings.repo';
 import { connectors } from './ai/connectors';
+import type { AiConnector, AiRequest } from './ai/types';
 
 const modelKey = (id: AiConnectorId) => `ai.${id}.model`;
 
 /** Vérifie l'identifiant venant du renderer. */
 function assertConnectorId(id: unknown): asserts id is AiConnectorId {
   if (!isAiConnectorId(id)) throw new Error('Connecteur inconnu.');
+}
+
+/** L'IA connectée : celle qui a un modèle choisi. */
+function getConnected(): { connector: AiConnector; model: string } {
+  for (const { id } of AI_CONNECTORS) {
+    const model = settingsRepo.find(modelKey(id));
+    if (model) return { connector: connectors[id], model };
+  }
+  throw new Error('Aucune IA connectée. Choisis un modèle dans les paramètres.');
 }
 
 export const aiService = {
@@ -40,12 +50,15 @@ export const aiService = {
     settingsRepo.save(modelKey(id), model);
   },
 
-  /** Traduit un texte anglais en français avec l'IA connectée : celle qui a un modèle choisi. */
+  /** Traduit un texte anglais en français avec l'IA connectée. */
   async translate(text: string): Promise<string> {
-    for (const { id } of AI_CONNECTORS) {
-      const model = settingsRepo.find(modelKey(id));
-      if (model) return connectors[id].translate(model, text);
-    }
-    throw new Error('Aucune IA connectée. Choisis un modèle dans les paramètres.');
+    const { connector, model } = getConnected();
+    return connector.translate(model, text);
+  },
+
+  /** Pose une question à l'IA connectée. */
+  async complete(request: AiRequest): Promise<string> {
+    const { connector, model } = getConnected();
+    return connector.complete(model, request);
   },
 };

@@ -1,5 +1,5 @@
 import { session, shell, type WebFrameMain } from 'electron';
-import { ALLOWED_EXTERNAL_ORIGINS } from './constants';
+import { ALLOWED_EXTERNAL_ORIGINS, ALLOWED_PERMISSIONS } from './constants';
 import { APP_HOST, APP_SCHEME } from './protocol';
 
 /** Vrai si la frame est l'UI de l'app (serveur Vite en dev, app:// en prod). */
@@ -28,9 +28,13 @@ export function openExternalSafely(url: string): void {
   }
 }
 
-/** Refuse toutes les permissions (caméra, micro, notifications, géolocalisation…). */
+/** Refuse les permissions (caméra, micro, notifications, géolocalisation…), sauf ALLOWED_PERMISSIONS. */
 export function applySessionSecurity(): void {
   const ses = session.defaultSession;
-  ses.setPermissionRequestHandler((_webContents, _permission, callback) => callback(false));
-  ses.setPermissionCheckHandler(() => false);
+  ses.setPermissionRequestHandler((_webContents, permission, callback) =>
+    callback(ALLOWED_PERMISSIONS.includes(permission)),
+  );
+  ses.setPermissionCheckHandler((_webContents, permission) =>
+    ALLOWED_PERMISSIONS.includes(permission),
+  );
 }

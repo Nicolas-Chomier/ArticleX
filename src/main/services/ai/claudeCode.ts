@@ -38,6 +38,36 @@ function parseJson<T>(text: string): T {
   }
 }
 
+/** Pose une question sans outils ni historique, et vérifie que la réponse est entière. */
+async function askClaude(
+  model: string,
+  system: string,
+  input: string,
+  timeoutMs: number,
+): Promise<string> {
+  const args = [
+    '--print',
+    '--safe-mode', // sans CLAUDE.md, skills, hooks ni serveurs MCP
+    '--no-session-persistence',
+    ...['--tools', ''], // aucun outil : il ne peut que répondre
+    ...['--output-format', 'json'],
+    ...['--model', model],
+    ...['--system-prompt', system],
+  ];
+  const output = await runClaude(args, timeoutMs, input);
+  const { is_error, subtype, result } = parseJson<{
+    is_error?: boolean;
+    subtype?: string;
+    result?: string;
+  }>(output);
+
+  if (is_error) throw new Error(`Claude Code a échoué : ${result || 'erreur inconnue'}`);
+  // Une réponse vide ou coupée ne doit pas être enregistrée.
+  const answer = result?.trim();
+  if (!answer || subtype !== 'success') throw new Error('Réponse incomplète de Claude Code.');
+  return answer;
+}
+
 /** Claude Code, lancé en ligne de commande : https://code.claude.com/docs/en/headless */
 export const claudeCode: AiConnector = {
   async listModels() {
@@ -51,27 +81,11 @@ export const claudeCode: AiConnector = {
     return [...CLAUDE_CODE.models];
   },
 
-  async translate(model, text) {
-    const args = [
-      '--print',
-      '--safe-mode', // sans CLAUDE.md, skills, hooks ni serveurs MCP
-      '--no-session-persistence',
-      ...['--tools', ''], // aucun outil : il ne peut que répondre
-      ...['--output-format', 'json'],
-      ...['--model', model],
-      ...['--system-prompt', CLAUDE_CODE.translatePrompt],
-    ];
-    const output = await runClaude(args, CLAUDE_CODE.translateTimeoutMs, text);
-    const { is_error, subtype, result } = parseJson<{
-      is_error?: boolean;
-      subtype?: string;
-      result?: string;
-    }>(output);
+  translate(model, text) {
+    return askClaude(model, CLAUDE_CODE.translatePrompt, text, CLAUDE_CODE.translateTimeoutMs);
+  },
 
-    if (is_error) throw new Error(`Claude Code a échoué : ${result || 'erreur inconnue'}`);
-    // L'original sera remplacé : une traduction vide ou coupée ne doit pas passer.
-    const translation = result?.trim();
-    if (!translation || subtype !== 'success') throw new Error('Traduction incomplète.');
-    return translation;
+  complete(model, { system, prompt }) {
+    return askClaude(model, system, prompt, CLAUDE_CODE.completeTimeoutMs);
   },
 };

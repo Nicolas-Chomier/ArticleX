@@ -1,0 +1,26 @@
+.toolbar {
+  display: grid;
+  grid-template-columns: auto 180px;
+  align-items: center;
+  gap: 8px;
+}
+
+.error {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.error p {
+  color: var(--danger);
+}
+
+/* Occupe toute la hauteur restante de la page. */
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  grid-template-rows: minmax(0, 1fr);
+  gap: 16px;
+  flex: 1;
+  min-height: 0;
+}

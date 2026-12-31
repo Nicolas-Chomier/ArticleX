@@ -1,0 +1,20 @@
+.title,
+.content {
+  composes: field from '../../styles/field.module.css';
+  display: block;
+  width: 100%;
+}
+
+.content {
+  resize: vertical;
+}
+
+.error {
+  margin-top: 6px;
+  color: var(--danger);
+}
+
+.actions {
+  display: flex;
+  gap: 6px;
+}

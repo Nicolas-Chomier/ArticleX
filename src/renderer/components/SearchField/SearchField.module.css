@@ -1,0 +1,5 @@
+.field {
+  composes: field from '../../styles/field.module.css';
+  width: 220px;
+  height: 34px;
+}

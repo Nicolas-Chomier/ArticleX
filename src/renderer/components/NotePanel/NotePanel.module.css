@@ -1,0 +1,87 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  align-self: start;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 18px;
+  box-shadow: var(--outline);
+  border-radius: var(--radius-card);
+  background: var(--bg-elevated);
+}
+
+.group {
+  color: var(--group-color);
+  font-weight: 600;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.content {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.open {
+  composes: link from '../../styles/card.module.css';
+  margin: 4px 0 8px;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.links {
+  align-self: stretch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Déborde sur les côtés : le texte reste aligné avec le reste du panneau. */
+.link {
+  display: block;
+  width: calc(100% + 16px);
+  margin: 0 -8px;
+  padding: 8px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.link:hover {
+  background: var(--bg-hover);
+}
+
+.linkTitle {
+  display: block;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Pastille de la couleur du groupe. */
+.linkTitle::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--group-color);
+}
+
+.reason {
+  color: var(--text-muted);
+  font-size: 13px;
+}

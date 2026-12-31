@@ -1,0 +1,15 @@
+.toolbar {
+  display: flex;
+  gap: 8px;
+}
+
+.removed {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+
+.removed button {
+  flex-shrink: 0;
+}
